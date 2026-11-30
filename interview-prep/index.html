@@ -352,17 +352,44 @@
         <!-- 12 · I don't know -->
         <section class="slide" data-part="Answering" data-title="Say I don't know, then add what you do know">
           <div class="kicker"><b>03</b>Answering well</div>
-          <h2 class="head">If you do not know, say so clearly, then add what you <em>do</em> know</h2>
-          <div class="chat">
-            <div class="msg f"><span class="who">Interviewer</span><div class="bubble">Have you worked with React?</div></div>
-            <div class="msg bad f"><span class="who">Weak</span><div class="bubble">Yes, a little... I mean, I have seen some tutorials, it uses components and, um, hooks and things...</div></div>
-            <div class="msg good f"><span class="who">Strong</span><div class="bubble">No, not React. But I have built two apps with Angular and one with Vue, so components and state management are familiar. I would expect to pick React up quickly.</div></div>
+          <h2 class="head">Do not bluff. Say no, then add what you <em>do</em> know</h2>
+          <div class="scenes">
+            <div class="scene a lose f">
+              <span class="tag bad scene-tag">Candidate A · bluffs</span>
+              <div class="bub q pop f">Have you worked with React?</div>
+              <div class="bub ans weak pop f">Yes, a little... I mean, I have seen some tutorials. It uses components and, um, hooks and things...</div>
+              <div class="bub think pop f">Hmm. Let me ask a deeper React question.</div>
+              <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene b nod f">
+              <span class="tag good scene-tag">Candidate B · honest</span>
+              <div class="bub q pop f">Have you worked with React?</div>
+              <div class="bub ans strong pop f"><b>No, not React.</b> But I have built two apps with Angular and one with Vue, so components and state are familiar. I would expect to pick React up quickly.</div>
+              <div class="bub think happy pop f">Honest, and it transfers. Good.</div>
+              <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
           </div>
-          <div class="cols" style="margin-top:20px">
-            <div class="box f"><p class="small">Bluffing loses our interest faster than a gap in knowledge. We do not expect you to know everything.</p></div>
-            <div class="box accent f"><p class="small">If what we need is far beyond what you have, that is fine too. It is a conversation: maybe this role is not the fit.</p></div>
-          </div>
-          <aside class="notes"><p>Same for technical questions: "I am not sure about the exact algorithm, but I know it uses a heap, so my guess is O(n log n)." Partial, honest reasoning beats a confident wrong answer.</p></aside>
+          <aside class="notes">
+            <p>Bluffing loses our interest faster than a gap in knowledge. We do not expect you to know everything, and a bluff only invites a harder follow-up.</p>
+            <p>If what we need is far beyond what you have, that is fine too. It is a conversation: maybe this role is not the fit.</p>
+            <p>Same for technical questions: "I am not sure about the exact algorithm, but I know it uses a heap, so my guess is O(n log n)." Partial, honest reasoning beats a confident wrong answer.</p>
+          </aside>
         </section>
 
         <!-- 13 · Keep it simple -->

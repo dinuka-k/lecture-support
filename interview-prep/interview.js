@@ -184,6 +184,15 @@
     if (n >= 1 && n <= slides.length && n - 1 !== cur) go(n - 1, true);
   });
 
+  // This deck adds the presenter's company to the shared watermark.
+  const mark = deck.querySelector('.author-watermark');
+  if (mark) {
+    const org = document.createElement('span');
+    org.className = 'aw-org';
+    org.innerHTML = 'Sysco <b>Labs</b>';
+    mark.appendChild(org);
+  }
+
   DemoShell.initThemeToggle(document.getElementById('btnTheme'));
   DemoShell.initFullscreen(document.getElementById('btnFull'));
 

@@ -69,7 +69,7 @@ body { height: 100%; overflow: hidden; }
   overflow: hidden;
   background: var(--bg);
 }
-.deck { --watermark-bottom: 34px; --watermark-right: 30px; }
+.deck { --watermark-bottom: 36px; --watermark-right: 30px; }
 
 .deck {
   position: absolute;
@@ -544,3 +544,32 @@ body { height: 100%; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .slide, .slide .f, .progress { transition: none; }
 }
+
+/* Watermark, restyled for this deck only: plain modern type, no pill or gradient,
+   with the presenter's company after the name (added by interview.js). */
+.deck .author-watermark {
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  opacity: 1;
+  font: 600 11px/1 var(--font);
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+}
+.deck .author-watermark .aw-dot,
+.deck .author-watermark .aw-by { display: none; }
+.deck .author-watermark .aw-name { background: none; color: var(--ink-2); }
+.deck .author-watermark .aw-org {
+  padding-left: 10px;
+  border-left: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.deck .author-watermark .aw-org b { font-weight: 700; color: var(--accent); letter-spacing: 0.12em; }

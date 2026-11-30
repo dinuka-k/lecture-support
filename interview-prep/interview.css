@@ -577,13 +577,15 @@ body { height: 100%; overflow: hidden; }
 
 /* "How it feels" cards (slide 2): large quote mark, taller cards. */
 .feels { margin-top: 8px; gap: 24px; }
-.box.feel { padding: 26px 28px 30px; }
+.box.feel { padding: 20px 26px 22px; }
 .box.feel::before {
   content: "\201C";
   display: block;
-  height: 54px;
-  font: 700 84px/1 Georgia, "Times New Roman", serif;
+  height: 44px;
+  font: 700 72px/1 Georgia, "Times New Roman", serif;
   color: var(--accent);
 }
-.box.feel h3 { font-size: 26px; line-height: 1.25; margin-bottom: 14px; }
+.box.feel h3 { font-size: 24px; line-height: 1.25; margin-bottom: 14px; }
 .box.feel p { font-size: 20px; }
+.box.convo { border-left: 4px solid var(--accent); }
+.box.convo h3 { font-size: 23px; }

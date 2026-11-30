@@ -755,3 +755,9 @@ body { height: 100%; overflow: hidden; }
 
 /* Two-line headlines split evenly, so no word is left alone on the second line. */
 .head, .dv-sub, .lead { text-wrap: balance; }
+
+/* Closing slide */
+.closing .statement { font-size: 54px; }
+.closing .thanks { margin-top: 44px !important; font-size: 26px; font-weight: 750; color: var(--accent); }
+.roomy.big .box .ticks li { font-size: 21px; }
+.closing .lead { text-wrap: wrap; max-width: 1080px; }

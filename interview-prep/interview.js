@@ -15,6 +15,8 @@
   const outline = document.getElementById('outline');
   const outlineList = document.getElementById('outlineList');
   const help = document.getElementById('help');
+  const pageNum = document.getElementById('pageNum');
+  document.getElementById('footYear').textContent = String(new Date().getFullYear());
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnNotes = document.getElementById('btnNotes');
@@ -67,6 +69,7 @@
     b.textContent = part;
     caption.append(b, document.createTextNode(titleOf(cur) + (total ? '  ·  point ' + step + ' of ' + total : '')));
     counter.textContent = (cur + 1) + ' / ' + slides.length;
+    pageNum.textContent = String(cur + 1);
     const done = cur + (total ? step / total : 1);
     progress.style.width = (100 * done / slides.length) + '%';
     btnPrev.disabled = cur === 0 && step === 0;

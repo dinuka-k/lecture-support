@@ -482,7 +482,7 @@
         <section class="slide" data-part="Problem solving" data-title="We grade the thinking, not just the answer">
           <div class="kicker"><b>04</b>Problem solving</div>
           <h2 class="head">In problem solving we grade <em>how you think</em>, not only whether you finish</h2>
-          <p class="lead f">An unfinished solution with clear reasoning often beats a correct one written in silence.</p>
+          <p class="lead f">Getting stuck is normal. Clear reasoning still earns credit, even if you do not finish.</p>
           <div class="flow">
             <div class="st f"><div class="n">1</div><div class="t">Clarify</div><div class="d">Inputs, size, edge cases, expected output. Never assume.</div></div>
             <div class="st f"><div class="n">2</div><div class="t">Examples</div><div class="d">Work a normal and an edge case by hand.</div></div>
@@ -500,15 +500,15 @@
           </div>
           <aside class="notes"><p>The chips are roughly what a typical interview rubric scores. The final answer is only one part of it.</p></aside>
         </section>
-        <section class="slide" data-part="Problem solving" data-title="Example: silent and correct vs thinking aloud">
+        <section class="slide" data-part="Problem solving" data-title="Example: stuck in silence vs stuck out loud">
           <div class="kicker"><b>04</b>Problem solving · example</div>
-          <h2 class="head">Thinking aloud beats <em>silent and correct</em></h2>
-          <div class="scenes">
+          <h2 class="head">Stuck? <em>Think out loud</em>, so we can help you</h2>
+          <div class="scenes tight">
             <div class="scene a lose f">
-              <span class="tag bad scene-tag">Candidate A · silent, finished</span>
-              <div class="bub q pop f">Find the first number that appears twice in this list.</div>
-              <div class="bub ans weak pop f"><span class="silence">(types quietly for 15 minutes)</span> ...Done. It works.</div>
-              <div class="bub think pop f">It works, but I have no idea how they think.</div>
+              <span class="tag bad scene-tag">Candidate A · stuck in silence</span>
+              <div class="bub q pop f">How would you show the top 10 products on our home page?</div>
+              <div class="bub ans weak pop f"><span class="silence">(silent for three minutes)</span> ...Sorry, I am not sure.</div>
+              <div class="bub think pop f">Where are they stuck? I cannot help if I do not know.</div>
               <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
                 <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
                 <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
@@ -520,10 +520,11 @@
               </svg>
             </div>
             <div class="scene b nod f">
-              <span class="tag good scene-tag">Candidate B · aloud, not finished</span>
-              <div class="bub q pop f">Find the first number that appears twice in this list.</div>
-              <div class="bub ans strong pop f">Can the list be empty? Okay. The simple way checks every pair, that is O(n²). Better: keep a set of numbers I have seen, and stop at the first one already in it. That is O(n). Let me code that...</div>
-              <div class="bub think happy pop f">Not finished, but I can see how they think.</div>
+              <span class="tag good scene-tag">Candidate B · stuck out loud</span>
+              <div class="bub q pop f">How would you show the top 10 products on our home page?</div>
+              <div class="bub ans strong pop f">I would count views per product. I am stuck on one thing: counting on every page load feels slow. <b>Can the list be a few minutes old?</b></div>
+              <div class="bub q pop f">Yes, a few minutes old is fine.</div>
+              <div class="bub think happy pop f">Good question. Now they can move on.</div>
               <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
                 <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
                 <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
@@ -536,8 +537,9 @@
             </div>
           </div>
           <aside class="notes">
-            <p>Same problem, same 15 minutes. A gives us one data point: the code works. B gives us clarifying, a brute force with its cost, a better idea with its cost, and a plan.</p>
-            <p>B often gets the stronger score. And if A's code had a bug, we would have nothing to give partial credit for.</p>
+            <p>For a simple coding question, working quietly and getting it right is fine: our follow-up questions will show how you got there.</p>
+            <p>Thinking out loud matters most in two places: when you are stuck, and in open-ended or design questions like this one, where there is no single right answer.</p>
+            <p>B is just as stuck as A. The difference: B says where, and asks a question. That gives us a way to help, and shows how B thinks.</p>
           </aside>
         </section>
 
@@ -548,12 +550,12 @@
           <div class="cols wide-right">
             <div class="stack">
               <div class="box bad f">
-                <h3>The silent candidate</h3>
-                <p class="small">Two minutes of quiet typing. We cannot help, cannot give credit, and start to worry.</p>
+                <h3>Stuck in silence</h3>
+                <p class="small">Minutes of quiet with no progress. We cannot help, cannot give credit, and start to worry.</p>
               </div>
               <div class="box good f">
-                <h3>The thinking-aloud candidate</h3>
-                <p class="small">Even when you are stuck, we can see your reasoning and nudge you with a hint. Hints are part of the process.</p>
+                <h3>Stuck out loud</h3>
+                <p class="small">We can see your reasoning and nudge you with a hint. Hints are part of the process. In design questions, talk through it from the start.</p>
               </div>
             </div>
             <div class="box accent f">

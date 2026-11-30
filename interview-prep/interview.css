@@ -716,3 +716,5 @@ body { height: 100%; overflow: hidden; }
 .room.cand-c .rm-hair { fill: #5a3a22; }
 .scenes .bub.ans.tiny::after { right: 14px; }
 .scenes.solo .room { width: 74%; align-self: center; }
+.scenes.tight .scene { gap: 8px; }
+.scenes.tight .room { width: 90%; align-self: center; }

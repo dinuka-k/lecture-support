@@ -589,3 +589,5 @@ body { height: 100%; overflow: hidden; }
 .box.feel p { font-size: 20px; }
 .box.convo { border-left: 4px solid var(--accent); }
 .box.convo h3 { font-size: 23px; }
+.roomy .box { padding: 24px 26px 28px; }
+.roomy .box h3 { font-size: 23px; margin-bottom: 12px; }

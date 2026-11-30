@@ -696,3 +696,6 @@ body { height: 100%; overflow: hidden; }
 @keyframes nod { 0%, 100% { transform: none; } 30% { transform: translateY(3px) rotate(2deg); } 60% { transform: translateY(-1px); } }
 .scene.nod:has(.bub.think.shown) .room .p1 { animation: nod 0.9s ease 2; }
 .scene.nod:has(.bub.think.shown) .room .p2 { animation: nod 0.9s ease 0.15s 2; }
+.roomy.big .box { padding: 30px 30px 34px; }
+.roomy.big .box h3 { font-size: 27px; margin-bottom: 16px; }
+.roomy.big .box p { font-size: 22px; line-height: 1.45; }

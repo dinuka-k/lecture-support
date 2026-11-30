@@ -189,7 +189,10 @@
   if (mark) {
     const org = document.createElement('span');
     org.className = 'aw-org';
-    org.innerHTML = 'Sysco <b>Labs</b>';
+    const logo = document.createElement('img');
+    logo.src = 'sysco-labs.png';
+    logo.alt = 'Sysco LABS';
+    org.appendChild(logo);
     mark.appendChild(org);
   }
 

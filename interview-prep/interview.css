@@ -591,3 +591,101 @@ body { height: 100%; overflow: hidden; }
 .box.convo h3 { font-size: 23px; }
 .roomy .box { padding: 24px 26px 28px; }
 .roomy .box h3 { font-size: 23px; margin-bottom: 12px; }
+
+/* ---------- Interview room scenes (projects slide) ---------- */
+.scenes { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel-2);
+}
+.scene-tag { align-self: flex-start; margin-bottom: auto; }
+.bub {
+  position: relative;
+  max-width: 78%;
+  padding: 10px 15px;
+  border-radius: 16px;
+  font-size: 16.5px;
+  line-height: 1.4;
+  background: var(--panel);
+  border: 1.5px solid var(--line-strong);
+}
+.bub::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border: inherit;
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
+.bub.q { align-self: flex-start; border-bottom-left-radius: 6px; }
+.bub.q::after { left: 70px; }
+.bub.ans { align-self: flex-end; max-width: 86%; border-bottom-right-radius: 6px; }
+.bub.ans::after { right: 92px; }
+.bub.ans.weak { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+.bub.ans.strong { background: var(--good-soft); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+/* Thought cloud: rounded and dashed, with two small puffs toward the panel. */
+.bub.think {
+  align-self: flex-start;
+  margin-left: 150px;
+  border-style: dashed;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-style: italic;
+  color: var(--ink-2);
+}
+.bub.think::after { display: none; }
+.bub.think::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  bottom: -18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--line-strong);
+  background: var(--panel);
+  box-shadow: -18px 14px 0 -3px var(--panel), -18px 14px 0 -1.5px var(--line-strong);
+}
+.bub.think.happy { color: var(--good); }
+
+/* Pop-in for the speech bubbles. */
+.slide .pop { transform: scale(0.86) translateY(8px); transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.slide .pop.shown { transform: none; }
+.bub.q, .bub.think { transform-origin: 20% 100%; }
+.bub.ans { transform-origin: 80% 100%; }
+
+/* The room drawing */
+.room { margin-top: 6px; width: 100%; height: auto; display: block; }
+.rm-floor { stroke: var(--line-strong); stroke-width: 2; }
+.rm-desk { fill: var(--b-gray); }
+.rm-leg { stroke: var(--b-gray); stroke-width: 5; stroke-linecap: round; fill: none; }
+.rm-chair { fill: var(--line-strong); }
+.rm-laptop { fill: var(--ink-2); }
+.rm-skin.s1 { fill: #e9b98f; }
+.rm-skin.s2 { fill: #c98e60; }
+.rm-skin.s3 { fill: #a86f45; }
+.room.cand-b .rm-skin.s3 { fill: #ddaa7c; }
+.rm-hair { fill: #2f2a26; }
+.rm-hair.h2 { fill: #7a7f86; }
+.rm-eye { fill: #1d1d1d; }
+.rm-glasses { stroke: #1d1d1d; stroke-width: 1.6; }
+.rm-body.b1 { fill: var(--b-dark-blue); }
+.rm-body.b2 { fill: var(--b-blue); }
+.room.cand-a .rm-body.bc { fill: var(--b-orange); }
+.room.cand-b .rm-body.bc { fill: var(--b-purple); }
+/* Whoever is speaking leans in a little. */
+.scene .room .cand { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.4s ease; }
+.scene:has(.bub.ans.shown):not(:has(.bub.think.shown)) .room .cand { transform: rotate(-3deg); }
+.scene .room .p1, .scene .room .p2 { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.4s ease; }
+.scene:has(.bub.q.shown):not(:has(.bub.ans.shown)) .room .p1 { transform: rotate(3deg); }
+.scene:has(.bub.think.shown) .room .p2 { transform: rotate(4deg); }

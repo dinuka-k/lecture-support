@@ -201,15 +201,44 @@
         <!-- 8 · Your contribution -->
         <section class="slide" data-part="Projects" data-title="We care about your contribution">
           <div class="kicker"><b>02</b>Projects &amp; CV</div>
-          <h2 class="head">We do not care how big the project was. We care <em>what you did</em> in it</h2>
-          <div class="chat">
-            <div class="msg f"><span class="who">Interviewer</span><div class="bubble">Tell me about your final-year project.</div></div>
-            <div class="msg bad f"><span class="who">Weak</span><div class="bubble">It is a streaming platform like Netflix. It has login, recommendations, payments, an admin panel, and we used React, Spring Boot and MySQL...</div></div>
-            <div class="msg f"><span class="who">Interviewer</span><div class="bubble silence">(thinking) Okay, but what did <b>you</b> do?</div></div>
-            <div class="msg good f"><span class="who">Strong</span><div class="bubble">I owned the recommendation service. I designed the ratings table, wrote the API, and brought response time from 2 s to 300 ms by caching popular results. The team was four people; the others did payments, UI and admin.</div></div>
+          <h2 class="head">We care <em>what you did</em>, not how big the project was</h2>
+          <div class="scenes">
+            <div class="scene a f">
+              <span class="tag bad scene-tag">Candidate A</span>
+              <div class="bub q pop f">Tell me about your final-year project.</div>
+              <div class="bub ans weak pop f">It is a streaming platform like Netflix. It has login, recommendations, payments, an admin panel, and we used React, Spring Boot and MySQL...</div>
+              <div class="bub think pop f">Okay... but what did <b>you</b> do?</div>
+              <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene b f">
+              <span class="tag good scene-tag">Candidate B</span>
+              <div class="bub q pop f">Tell me about your final-year project.</div>
+              <div class="bub ans strong pop f">I owned the recommendation service in our team of four. I designed the ratings table, wrote the API, and cut response time from 2 s to 300 ms by caching popular results.</div>
+              <div class="bub think happy pop f">Nice. Let me ask about that cache!</div>
+              <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
           </div>
-          <p class="small mt-auto f">Even a Netflix-sized group project tells us nothing until we hear <b>your role, your decisions and your contribution</b>.</p>
-          <aside class="notes"><p>Ask the room: "Which answer lets us ask a good follow-up?" The strong one, because it has concrete hooks: caching, 2 s to 300 ms.</p></aside>
+          <aside class="notes">
+            <p>Two different candidates, same question, same Netflix-sized project. A describes the project; B describes their own part in it.</p>
+            <p>Ask the room: "Which answer lets us ask a good follow-up?" B, because it has concrete hooks: the ratings table, the cache, 2 s to 300 ms.</p>
+            <p>Takeaway: even a huge group project tells us nothing until we hear your role, your decisions and your contribution.</p>
+          </aside>
         </section>
 
         <!-- 9 · Know your project -->

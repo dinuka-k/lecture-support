@@ -689,3 +689,10 @@ body { height: 100%; overflow: hidden; }
 .scene .room .p1, .scene .room .p2 { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.4s ease; }
 .scene:has(.bub.q.shown):not(:has(.bub.ans.shown)) .room .p1 { transform: rotate(3deg); }
 .scene:has(.bub.think.shown) .room .p2 { transform: rotate(4deg); }
+
+/* Reactions: the panel slumps when lost, nods when it is clear. */
+.scene.lose:has(.bub.think.shown) .room .p1 { transform: rotate(-7deg) translateY(3px); }
+.scene.lose:has(.bub.think.shown) .room .p2 { transform: rotate(6deg) translateY(3px); }
+@keyframes nod { 0%, 100% { transform: none; } 30% { transform: translateY(3px) rotate(2deg); } 60% { transform: translateY(-1px); } }
+.scene.nod:has(.bub.think.shown) .room .p1 { animation: nod 0.9s ease 2; }
+.scene.nod:has(.bub.think.shown) .room .p2 { animation: nod 0.9s ease 0.15s 2; }

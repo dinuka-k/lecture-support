@@ -88,7 +88,7 @@ body { height: 100%; overflow: hidden; }
 
 /* Company template frame: logo top right, legal line and page number at the bottom. */
 .frame { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.brand-logo { position: absolute; top: 22px; right: 30px; height: 30px; width: auto; }
+.brand-logo { position: absolute; top: 20px; right: 30px; height: 38px; width: auto; border-radius: 4px; }
 .foot {
   position: absolute;
   left: 60px;

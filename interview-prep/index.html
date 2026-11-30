@@ -500,6 +500,46 @@
           </div>
           <aside class="notes"><p>The chips are roughly what a typical interview rubric scores. The final answer is only one part of it.</p></aside>
         </section>
+        <section class="slide" data-part="Problem solving" data-title="Example: silent and correct vs thinking aloud">
+          <div class="kicker"><b>04</b>Problem solving · example</div>
+          <h2 class="head">Thinking aloud beats <em>silent and correct</em></h2>
+          <div class="scenes">
+            <div class="scene a lose f">
+              <span class="tag bad scene-tag">Candidate A · silent, finished</span>
+              <div class="bub q pop f">Find the first number that appears twice in this list.</div>
+              <div class="bub ans weak pop f"><span class="silence">(types quietly for 15 minutes)</span> ...Done. It works.</div>
+              <div class="bub think pop f">It works, but I have no idea how they think.</div>
+              <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene b nod f">
+              <span class="tag good scene-tag">Candidate B · aloud, not finished</span>
+              <div class="bub q pop f">Find the first number that appears twice in this list.</div>
+              <div class="bub ans strong pop f">Can the list be empty? Okay. The simple way checks every pair, that is O(n²). Better: keep a set of numbers I have seen, and stop at the first one already in it. That is O(n). Let me code that...</div>
+              <div class="bub think happy pop f">Not finished, but I can see how they think.</div>
+              <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+          </div>
+          <aside class="notes">
+            <p>Same problem, same 15 minutes. A gives us one data point: the code works. B gives us clarifying, a brute force with its cost, a better idea with its cost, and a plan.</p>
+            <p>B often gets the stronger score. And if A's code had a bug, we would have nothing to give partial credit for.</p>
+          </aside>
+        </section>
 
         <!-- 16 · Think out loud -->
         <section class="slide" data-part="Problem solving" data-title="Think out loud">

@@ -786,3 +786,4 @@ body { height: 100%; overflow: hidden; }
 .deck:has(.thanks-slide.on) .author-watermark .aw-name { color: #fff; }
 .deck:has(.thanks-slide.on) .author-watermark .aw-org { border-left-color: rgba(255, 255, 255, 0.4); }
 .deck:has(.thanks-slide.on) .author-watermark .aw-org img { filter: brightness(0) invert(1); }
+.vs td { text-wrap: balance; }

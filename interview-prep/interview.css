@@ -1,4 +1,55 @@
-/* Interview prep slide deck. Colours and controls come from ../shared/theme.css. */
+/* Interview prep slide deck. Layout and controls come from ../shared/theme.css;
+   this deck swaps in its own palette (blue, green, gray, plus the secondary
+   colours) and Tahoma, so it matches the presenter's company slides. */
+
+:root {
+  --b-blue: #008cd2;  --b-green: #56b146;  --b-gray: #727b83;
+  --b-dark-blue: #1b4f72;  --b-light-blue: #85c1e9;  --b-dark-green: #145a32;  --b-light-green: #a4c783;
+  --b-orange: #ff8400;  --b-gold: #f1c40f;  --b-red: #ff0000;  --b-purple: #8e44ad;
+
+  --font: Tahoma, Verdana, "DejaVu Sans", "Segoe UI", sans-serif;
+  --ink: #33383d;
+  --ink-2: #545b62;
+  --muted: var(--b-gray);
+  --accent: var(--b-blue);
+  --accent-soft: #e1f2fb;
+  --violet: var(--b-green);
+  --violet-soft: #e9f5e6;
+  --good: var(--b-dark-green);
+  --good-soft: #e4f1e7;
+  --bad: #d90000;
+  --bad-soft: #ffe8e8;
+  --warn: #c86a00;
+  --warn-soft: #fdf4d0;
+  --orange: var(--b-orange);
+  --orange-soft: #ffefdf;
+  --teal: var(--b-dark-blue);
+  --teal-soft: #e3edf4;
+  --purple: var(--b-purple);
+  --purple-soft: #f3e9f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #2ea8e6;  --accent-soft: #0b2b3d;
+    --violet: #6cc45b;  --violet-soft: #18301a;
+    --good: var(--b-light-green);  --good-soft: #1a2e1c;
+    --bad: #ff5a5a;  --bad-soft: #3d1414;
+    --warn: var(--b-gold);  --warn-soft: #362c08;
+    --orange: #ff9a33;  --teal: var(--b-light-blue);
+    --purple: #b57bd1;  --purple-soft: #2c1a35;
+    --muted: #949ca3;
+  }
+}
+:root[data-theme="dark"] {
+  --accent: #2ea8e6;  --accent-soft: #0b2b3d;
+  --violet: #6cc45b;  --violet-soft: #18301a;
+  --good: var(--b-light-green);  --good-soft: #1a2e1c;
+  --bad: #ff5a5a;  --bad-soft: #3d1414;
+  --warn: var(--b-gold);  --warn-soft: #362c08;
+  --orange: #ff9a33;  --teal: var(--b-light-blue);
+  --purple: #b57bd1;  --purple-soft: #2c1a35;
+  --muted: #949ca3;
+}
 
 html,
 body { height: 100%; overflow: hidden; }
@@ -65,7 +116,7 @@ body { height: 100%; overflow: hidden; }
   z-index: 1;
   display: flex;
   flex-direction: column;
-  padding: 50px 72px 56px;
+  padding: 40px 72px 52px;
   opacity: 0;
   transform: translateX(28px);
   pointer-events: none;
@@ -84,6 +135,8 @@ body { height: 100%; overflow: hidden; }
 /* ---------- Slide typography ---------- */
 
 .kicker {
+  position: relative;
+  padding-top: 14px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -93,6 +146,16 @@ body { height: 100%; overflow: hidden; }
   font-weight: 750;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+.kicker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--b-green);
 }
 .kicker b {
   display: inline-grid;
@@ -107,8 +170,8 @@ body { height: 100%; overflow: hidden; }
 .head {
   margin: 0 0 22px;
   max-width: 1080px;
-  font-size: 42px;
-  line-height: 1.12;
+  font-size: 38px;
+  line-height: 1.15;
   font-weight: 780;
   letter-spacing: -0.025em;
 }
@@ -119,8 +182,8 @@ body { height: 100%; overflow: hidden; }
   background-clip: text;
   color: transparent;
 }
-.lead { margin: -8px 0 22px; font-size: 23px; color: var(--ink-2); max-width: 1000px; }
-.small { font-size: 20px; color: var(--ink-2); }
+.lead { margin: -8px 0 22px; font-size: 21px; color: var(--ink-2); max-width: 1000px; }
+.small { font-size: 19px; color: var(--ink-2); }
 .muted { color: var(--muted); }
 .slide .mt-auto { margin-top: auto; padding-top: 16px; }
 .slide p { margin: 0; }
@@ -206,7 +269,7 @@ body { height: 100%; overflow: hidden; }
 .silence { font-style: italic; color: var(--muted); }
 
 /* Step script for the worked problems */
-.script { display: grid; gap: 11px; font-size: 20px; line-height: 1.35; }
+.script { display: grid; gap: 11px; font-size: 19px; line-height: 1.35; }
 .step { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: baseline; }
 .step .tag { justify-content: center; font-size: 12px; padding: 3px 8px; }
 .step q { quotes: "\201C" "\201D"; color: var(--ink); }
@@ -237,12 +300,12 @@ body { height: 100%; overflow: hidden; }
 
 /* Big statement slides */
 .center { justify-content: center; align-items: flex-start; }
-.statement { font-size: 54px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; max-width: 1060px; }
+.statement { font-size: 48px; line-height: 1.12; font-weight: 800; letter-spacing: -0.03em; max-width: 1060px; }
 .statement + .lead { margin-top: 22px; }
 
 /* Title slide */
 .title-slide .eyebrow { font-size: 16px; font-weight: 750; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-.title-slide h1 { margin: 0; font-size: 76px; line-height: 1.02; font-weight: 820; letter-spacing: -0.035em; max-width: 1000px; }
+.title-slide h1 { margin: 0; font-size: 70px; line-height: 1.02; font-weight: 820; letter-spacing: -0.035em; max-width: 1000px; }
 .title-slide .sub { margin-top: 26px; font-size: 27px; color: var(--ink-2); max-width: 900px; }
 .title-slide .byline { margin-top: 44px; display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--muted); }
 .title-slide .byline b { color: var(--ink); }

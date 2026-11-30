@@ -699,3 +699,20 @@ body { height: 100%; overflow: hidden; }
 .roomy.big .box { padding: 30px 30px 34px; }
 .roomy.big .box h3 { font-size: 27px; margin-bottom: 16px; }
 .roomy.big .box p { font-size: 22px; line-height: 1.45; }
+
+/* Three rooms side by side, and one room beside tips. */
+.scenes.three { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.scenes.three .scene { padding: 12px 12px 8px; }
+.scenes.three .bub { font-size: 15px; max-width: 94%; padding: 9px 13px; }
+.scenes.three .bub.q::after { left: 34px; }
+.scenes.three .bub.ans::after { right: 58px; }
+.scenes.three .bub.think { margin-left: 60px; padding: 7px 16px; }
+.scenes.solo { grid-template-columns: 1.45fr 1fr; align-items: stretch; }
+.scenes.solo > .stack { align-content: center; }
+.room.cand-m .rm-body.bc { fill: var(--b-dark-green); }
+.room.cand-m .rm-skin.s3 { fill: #c58c5c; }
+.room.cand-c .rm-body.bc { fill: var(--b-purple); }
+.room.cand-c .rm-skin.s3 { fill: #f0c49b; }
+.room.cand-c .rm-hair { fill: #5a3a22; }
+.scenes .bub.ans.tiny::after { right: 14px; }
+.scenes.solo .room { width: 82%; align-self: center; }

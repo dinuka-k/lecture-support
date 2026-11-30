@@ -396,28 +396,84 @@
         <section class="slide" data-part="Answering" data-title="Simple, but not awkwardly simple">
           <div class="kicker"><b>03</b>Answering well</div>
           <h2 class="head">Keep answers simple, but not <em>awkwardly</em> simple</h2>
-          <div class="chat">
-            <div class="msg f"><span class="who">Interviewer</span><div class="bubble">Can you explain the difference between a queue and a stack?</div></div>
-            <div class="msg bad f"><span class="who">Too short</span><div class="bubble">Yes. <span class="silence">(silence... now we have to say "Go on, explain")</span></div></div>
-            <div class="msg bad f"><span class="who">Too long</span><div class="bubble">Five minutes on arrays, linked lists, memory, Java's Deque class, and a story about a lab assignment...</div></div>
-            <div class="msg good f"><span class="who">Just right</span><div class="bubble">Yes. The main difference is the order items come out. A queue is first in, first out, like a line at a counter. A stack is last in, first out, like a pile of plates.</div></div>
+          <div class="scenes three">
+            <div class="scene a lose f">
+              <span class="tag bad scene-tag">Too short</span>
+              <div class="bub q pop f">Can you explain the difference between a queue and a stack?</div>
+              <div class="bub ans weak tiny pop f">Yes.</div>
+              <div class="bub think pop f">...Yes? Go on, explain.</div>
+              <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene m lose f">
+              <span class="tag bad scene-tag">Too long</span>
+              <div class="bub q pop f">Can you explain the difference between a queue and a stack?</div>
+              <div class="bub ans weak pop f">Well, first arrays, then linked lists, memory layout, Java's Deque class, and once in a lab assignment...</div>
+              <div class="bub think pop f">When does this end?</div>
+              <svg class="room cand-m" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene b nod f">
+              <span class="tag good scene-tag">Just right</span>
+              <div class="bub q pop f">Can you explain the difference between a queue and a stack?</div>
+              <div class="bub ans strong pop f">Yes. The difference is the order items come out. A queue is <b>first in, first out</b>, like a line at a counter. A stack is <b>last in, first out</b>, like a pile of plates.</div>
+              <div class="bub think happy pop f">Clear. Now I can ask more.</div>
+              <svg class="room cand-c" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
           </div>
-          <p class="small mt-auto f">Then stop. If we want more, we will ask, and that is a good sign, not a failure.</p>
-          <aside class="notes"><p>Point out: "Can you explain...?" is a polite way of saying "Explain". Answer the intent, not the literal yes/no.</p></aside>
+          <aside class="notes">
+            <p>Point out: "Can you explain...?" is a polite way of saying "Explain". Answer the intent, not the literal yes/no.</p>
+            <p>Then stop. If we want more, we will ask, and that is a good sign, not a failure.</p>
+          </aside>
         </section>
 
         <!-- 14 · Two questions -->
         <section class="slide" data-part="Answering" data-title="Two questions in one: answer both">
           <div class="kicker"><b>03</b>Answering well</div>
-          <h2 class="head">Two questions in one breath? Relax, and answer both parts</h2>
-          <div class="chat">
-            <div class="msg f"><span class="who">Interviewer</span><div class="bubble">Can you explain the difference between a queue and a stack, <b>and</b> where have you used them in your projects?</div></div>
-            <div class="msg good f"><span class="who">You</span><div class="bubble">Two parts, let me take them in order. <b>First</b>, the difference: a queue is first in, first out, a stack is last in, first out. <b>Second</b>, in my food delivery project I used a queue for incoming orders so they were processed in arrival order, and a stack for the undo feature in the cart.</div></div>
-          </div>
-          <div class="cols c3" style="margin-top:20px">
-            <div class="box f"><h3>Signpost</h3><p class="small">"Two parts", "first", "second" keeps both of you on track.</p></div>
-            <div class="box f"><h3>Ask if needed</h3><p class="small">"Could you repeat the second part?" is perfectly fine.</p></div>
-            <div class="box good f"><h3>Breathe</h3><p class="small">We are not there to rag you. It is a friendly conversation to check fit.</p></div>
+          <h2 class="head">Two questions at once? Relax, and <em>answer both</em></h2>
+          <div class="scenes solo">
+            <div class="scene b nod f">
+              <span class="tag good scene-tag">Answering both parts</span>
+              <div class="bub q pop f">Can you explain the difference between a queue and a stack, <b>and</b> where have you used them in your projects?</div>
+              <div class="bub ans strong pop f">Two parts, let me take them in order. <b>First</b>, the difference: a queue is first in, first out, a stack is last in, first out. <b>Second</b>, in my food delivery project I used a queue for incoming orders, and a stack for the undo feature in the cart.</div>
+              <div class="bub think happy pop f">Both parts answered, easy to follow.</div>
+              <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="stack">
+              <div class="box f"><h3>Signpost</h3><p class="small">"Two parts", "first", "second" keeps both of you on track.</p></div>
+              <div class="box f"><h3>Ask if needed</h3><p class="small">"Could you repeat the second part?" is perfectly fine.</p></div>
+              <div class="box good f"><h3>Breathe</h3><p class="small">We are not there to rag you. It is a friendly conversation to check fit.</p></div>
+            </div>
           </div>
           <aside class="notes"><p>It is fine to take a few seconds of silence before answering a question. Saying "Let me think for a moment" is a strength, not a weakness.</p></aside>
         </section>

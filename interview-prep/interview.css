@@ -752,3 +752,6 @@ body { height: 100%; overflow: hidden; }
 .dv-chip b { font: 700 12px var(--mono); }
 .dv-chip.done { opacity: 0.55; }
 .dv-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-strong); font-weight: 700; }
+
+/* Two-line headlines split evenly, so no word is left alone on the second line. */
+.head, .dv-sub, .lead { text-wrap: balance; }

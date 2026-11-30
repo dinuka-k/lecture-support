@@ -325,7 +325,11 @@ body { height: 100%; overflow: hidden; }
 
 /* Title slide */
 .title-slide .eyebrow { font-size: 16px; font-weight: 750; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-.title-slide h1 { margin: 0; font-size: 70px; line-height: 1.02; font-weight: 820; letter-spacing: -0.035em; max-width: 1000px; }
+.title-slide h1 { margin: 0; font-size: 76px; line-height: 1.08; font-weight: 820; letter-spacing: -0.03em; }
+.title-slide h1 .line { display: block; white-space: nowrap; }
+.title-slide .title-logo { position: absolute; top: 48px; left: 72px; height: 48px; width: auto; }
+.title-slide .eyebrow { display: flex; align-items: center; gap: 14px; }
+.title-slide .eyebrow::before { content: ""; width: 48px; height: 4px; border-radius: 2px; background: var(--b-green); }
 .title-slide .sub { margin-top: 26px; font-size: 27px; color: var(--ink-2); max-width: 900px; }
 .title-slide .byline { margin-top: 44px; display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--muted); }
 .title-slide .byline b { color: var(--ink); }

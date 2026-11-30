@@ -731,3 +731,24 @@ body { height: 100%; overflow: hidden; }
 .slide:has(.freq-note.shown) .pat.freq .name { color: var(--accent); }
 .freq-note { margin-top: 14px !important; font-size: 18px; color: var(--ink-2); display: flex; align-items: center; gap: 12px; }
 .freq-badge { flex: none; padding: 3px 11px; border-radius: 999px; background: var(--accent); color: var(--on-strong); font-size: 13px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ---------- Section divider slides ---------- */
+.slide.divider { background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, var(--panel)), var(--panel) 60%); }
+.dv-num {
+  font-size: 150px;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, var(--accent), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.dv-title { margin: 18px 0 0; font-size: 60px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
+.dv-title::before { content: ""; display: block; width: 64px; height: 5px; border-radius: 3px; background: var(--b-green); margin-bottom: 22px; }
+.dv-sub { margin-top: 16px !important; font-size: 24px; color: var(--ink-2); }
+.dv-chips { margin-top: 46px; display: flex; flex-wrap: wrap; gap: 8px; }
+.dv-chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; color: var(--muted); background: var(--panel); }
+.dv-chip b { font: 700 12px var(--mono); }
+.dv-chip.done { opacity: 0.55; }
+.dv-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-strong); font-weight: 700; }

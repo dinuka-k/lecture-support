@@ -586,14 +586,16 @@
               <div class="step f"><span class="tag violet">Trade-off</span><q>So O(n) time, but O(n) extra memory. If memory were tight, I could sort and use two pointers: O(n log n), but I lose the original positions.</q></div>
               <div class="step f"><span class="tag good">Test</span><q>Trace: 2, need 7, not seen, store 2. Then 7, need 2, seen at 0. Return [0, 1].</q></div>
             </div>
-            <pre class="code f"><span class="k">def</span> two_sum(nums, target):
-    seen = {}             <span class="c"># value -> index</span>
-    <span class="k">for</span> i, x <span class="k">in</span> enumerate(nums):
-        need = target - x
-        <span class="k">if</span> need <span class="k">in</span> seen:
-            <span class="k">return</span> [seen[need], i]
-        seen[x] = i
-    <span class="k">return</span> []          <span class="c"># no pair</span></pre>
+            <pre class="code f java"><span class="k">int</span>[] twoSum(<span class="k">int</span>[] nums, <span class="k">int</span> target) {
+    <span class="k">var</span> seen = <span class="k">new</span> HashMap&lt;Integer, Integer&gt;();
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; nums.length; i++) {
+        <span class="k">int</span> need = target - nums[i];
+        <span class="k">if</span> (seen.containsKey(need))
+            <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[] { seen.get(need), i };
+        seen.put(nums[i], i);  <span class="c">// value -&gt; index</span>
+    }
+    <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[0];         <span class="c">// no pair</span>
+}</pre>
           </div>
           <aside class="notes"><p>Very well known problem, which is the point: even on a known problem, we want to hear the clarifying questions and the trade-off, not a recited answer.</p></aside>
         </section>
@@ -611,14 +613,18 @@
               <div class="step f"><span class="tag violet">Optimise</span><q>Sort by start time. Keep the end times of busy rooms in a min-heap. If the earliest-ending room is free, reuse it, else open a new one.</q></div>
               <div class="step f"><span class="tag good">Cost</span><q>Sorting is O(n log n), each heap step O(log n). Memory O(n) in the worst case, when all meetings overlap.</q></div>
             </div>
-            <pre class="code f"><span class="k">def</span> min_rooms(meetings):
-    meetings.sort()     <span class="c"># by start</span>
-    ends = []           <span class="c"># min-heap of ends</span>
-    <span class="k">for</span> start, end <span class="k">in</span> meetings:
-        <span class="k">if</span> ends <span class="k">and</span> ends[0] &lt;= start:
-            heappop(ends) <span class="c"># reuse room</span>
-        heappush(ends, end)
-    <span class="k">return</span> len(ends)</pre>
+            <pre class="code f java"><span class="k">int</span> minRooms(<span class="k">int</span>[][] meetings) {
+    <span class="c">// sort by start time</span>
+    Arrays.sort(meetings, (a, b) -&gt; a[0] - b[0]);
+    <span class="c">// min-heap of end times</span>
+    <span class="k">var</span> ends = <span class="k">new</span> PriorityQueue&lt;Integer&gt;();
+    <span class="k">for</span> (<span class="k">int</span>[] m : meetings) {
+        <span class="k">if</span> (!ends.isEmpty() &amp;&amp; ends.peek() &lt;= m[0])
+            ends.poll();       <span class="c">// reuse freed room</span>
+        ends.add(m[1]);
+    }
+    <span class="k">return</span> ends.size();
+}</pre>
           </div>
           <aside class="notes"><p>Point out: drawing the timeline is "thinking aloud" on the whiteboard. Visualising turned a vague problem into "maximum overlap", which is the intervals pattern.</p></aside>
         </section>
@@ -636,16 +642,19 @@
               <div class="step f"><span class="tag violet">Trade-off</span><q>So it is accuracy against memory. With millions of users across many servers, I would move the counts to a shared store like Redis.</q></div>
               <div class="step f"><span class="tag good">Test</span><q>Edge cases: exactly 60 s apart, a brand new user, a burst of 6 at once.</q></div>
             </div>
-            <pre class="code f">log = defaultdict(deque)  <span class="c"># user -> times</span>
+            <pre class="code f java">Map&lt;String, Deque&lt;Long&gt;&gt; log = <span class="k">new</span> HashMap&lt;&gt;();
 
-<span class="k">def</span> allow(user, now):
-    q = log[user]
-    <span class="k">while</span> q <span class="k">and</span> q[0] &lt;= now - 60:
-        q.popleft()       <span class="c"># older than 1 min</span>
-    <span class="k">if</span> len(q) &lt; 5:
-        q.append(now)
-        <span class="k">return True</span>
-    <span class="k">return False</span></pre>
+<span class="k">boolean</span> allow(String user, <span class="k">long</span> now) {
+    <span class="k">var</span> q = log.computeIfAbsent(user,
+                k -&gt; <span class="k">new</span> ArrayDeque&lt;&gt;());
+    <span class="k">while</span> (!q.isEmpty() &amp;&amp; q.peek() &lt;= now - 60)
+        q.poll();              <span class="c">// older than 1 min</span>
+    <span class="k">if</span> (q.size() &lt; 5) {
+        q.add(now);
+        <span class="k">return</span> <span class="k">true</span>;
+    }
+    <span class="k">return</span> <span class="k">false</span>;
+}</pre>
           </div>
           <aside class="notes"><p>This one bridges coding and system design. Even if a candidate never finishes the code, asking the window question and naming the accuracy vs memory trade-off shows us exactly what we wanted to see.</p></aside>
         </section>

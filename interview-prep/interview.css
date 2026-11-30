@@ -718,3 +718,4 @@ body { height: 100%; overflow: hidden; }
 .scenes.solo .room { width: 74%; align-self: center; }
 .scenes.tight .scene { gap: 8px; }
 .scenes.tight .room { width: 90%; align-self: center; }
+.code.java { font-size: 14.5px; line-height: 1.5; padding: 12px 14px; }

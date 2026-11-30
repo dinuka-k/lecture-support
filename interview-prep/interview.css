@@ -761,3 +761,28 @@ body { height: 100%; overflow: hidden; }
 .closing .thanks { margin-top: 44px !important; font-size: 26px; font-weight: 750; color: var(--accent); }
 .roomy.big .box .ticks li { font-size: 21px; }
 .closing .lead { text-wrap: wrap; max-width: 1080px; }
+
+/* ---------- Thank you page: full brand blue, centred ---------- */
+.slide.thanks-slide {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.14) 0 120px, transparent 121px),
+    radial-gradient(circle at 85% 15%, transparent 0 190px, rgba(255, 255, 255, 0.08) 191px 193px, transparent 194px),
+    radial-gradient(circle at 10% 92%, rgba(86, 177, 70, 0.35) 0 140px, transparent 141px),
+    linear-gradient(135deg, #008cd2 0%, #0a6fa8 55%, #1b4f72 100%);
+}
+.ty-logo { height: 58px; width: auto; }
+.ty-bar { width: 72px; height: 5px; border-radius: 3px; background: #56b146; margin: 44px 0 26px; }
+.ty-title { margin: 0; font-size: 110px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.slide .ty-q { margin-top: 18px; font-size: 40px; font-weight: 700; color: #a4c783; }
+.slide .ty-name { margin-top: 48px; font-size: 20px; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.85); }
+.ty-name b { font-weight: 700; color: #fff; }
+/* Footer and watermark turn white on the blue page. */
+.deck:has(.thanks-slide.on) .foot { color: rgba(255, 255, 255, 0.8); }
+.deck:has(.thanks-slide.on) .author-watermark,
+.deck:has(.thanks-slide.on) .author-watermark .aw-name { color: #fff; }
+.deck:has(.thanks-slide.on) .author-watermark .aw-org { border-left-color: rgba(255, 255, 255, 0.4); }
+.deck:has(.thanks-slide.on) .author-watermark .aw-org img { filter: brightness(0) invert(1); }

@@ -890,3 +890,72 @@ body { height: 100%; overflow: hidden; }
 .deco.big.v2 { right: 70px; margin-top: -175px; width: 190px; height: 190px; transform: rotate(5deg); }
 .slide .viva-line { margin-top: 22px; font-size: 30px; font-weight: 780; letter-spacing: -0.01em; color: var(--ink); }
 
+
+/* ---------- Section page scenes ---------- */
+.illus { position: absolute; right: 80px; top: 150px; width: 380px; height: 345px; pointer-events: none; }
+.illus svg { width: 100%; height: 100%; overflow: visible; }
+.illus text { font-family: var(--font); }
+.il-soft { fill: var(--line-strong); }
+.il-soft-fill { fill: var(--accent-soft); }
+.il-cloud { fill: var(--panel); stroke: var(--b-blue); stroke-width: 3; }
+.il-paper { fill: var(--panel); stroke: var(--line-strong); stroke-width: 2.5; }
+.il-ink { stroke: var(--line-strong); stroke-width: 6; stroke-linecap: round; }
+.il-ink-strong { stroke: var(--ink-2); stroke-width: 6; stroke-linecap: round; }
+.il-ink-w { stroke: #fff; stroke-width: 5; stroke-linecap: round; }
+.il-mark { font-size: 30px; font-weight: 800; fill: var(--b-red); text-anchor: middle; }
+.il-bub-blue { fill: var(--b-blue); }
+.il-bub-green { fill: var(--b-green); }
+.il-highlight { fill: color-mix(in srgb, var(--b-green) 45%, transparent); transform-box: fill-box; transform-origin: left center; }
+.il-screen { fill: var(--b-dark-blue); }
+.il-code { stroke: var(--b-light-green); stroke-width: 6; stroke-linecap: round; }
+.il-code.c2 { stroke: var(--b-light-blue); }
+.il-floor { stroke: var(--line-strong); stroke-width: 2; }
+.il-bubble { fill: var(--panel); stroke: var(--b-blue); stroke-width: 3; }
+.il-line { stroke: var(--b-blue); stroke-width: 10; stroke-linecap: round; }
+.il-line-soft { stroke: var(--line-strong); stroke-width: 8; stroke-linecap: round; }
+.il-stand { stroke: var(--b-gray); stroke-width: 6; stroke-linecap: round; }
+.il-draw { fill: none; stroke: var(--b-blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; }
+.il-node { fill: var(--panel); stroke: var(--b-blue); stroke-width: 3; }
+.il-node-end { fill: var(--b-green); }
+.il-brace { font: 700 54px var(--mono); fill: var(--b-light-blue); }
+.il-tile { fill: var(--panel); stroke: var(--line-strong); stroke-width: 2; }
+.il-glyph { font: 800 30px var(--mono); fill: var(--b-blue); text-anchor: middle; dominant-baseline: central; }
+.il-gl { fill: none; stroke: var(--b-blue); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.il-gl-fill { fill: var(--b-blue); }
+.il-ring { fill: none; stroke: var(--b-green); stroke-width: 4; }
+.il-box { fill: var(--panel); stroke: var(--line-strong); stroke-width: 2.5; }
+.il-box-hl { fill: var(--accent-soft); stroke: var(--b-blue); stroke-width: 2.5; }
+.il-wire { fill: none; stroke: var(--line-strong); stroke-width: 3; stroke-dasharray: 6 6; }
+.il-label { font-size: 14px; font-weight: 700; fill: var(--ink-2); text-anchor: middle; }
+.il-packet { fill: var(--b-blue); }
+.il-packet2 { fill: var(--b-green); }
+.il-bar { fill: var(--b-blue); transform-box: fill-box; transform-origin: bottom; }
+.il-bar.b3 { fill: var(--b-green); }
+.il-star { fill: var(--b-gold); transform-box: fill-box; transform-origin: center; }
+
+/* Slow, calm loops, only while the page is showing */
+@keyframes il-swap-a { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes il-swap-b { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes il-sweep { 0% { transform: scaleX(0); } 30%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes il-in { 0%, 8% { opacity: 0; } 18%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes il-drawpath { 0% { stroke-dashoffset: 260; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 260; } }
+@keyframes il-ring { 0%, 18% { transform: translate(0, 0); } 22%, 40% { transform: translate(144px, 0); } 44%, 62% { transform: translate(72px, 72px); } 66%, 84% { transform: translate(0, 144px); } 88%, 100% { transform: translate(0, 0); } }
+@keyframes il-grow { 0% { transform: scaleY(0.15); } 40%, 85% { transform: scaleY(1); } 100% { transform: scaleY(0.15); } }
+@keyframes il-star { 0%, 45% { opacity: 0; transform: scale(0.6); } 55%, 85% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+.slide.on .il-swap-a { animation: il-swap-a 9s ease-in-out infinite; }
+.slide.on .il-swap-b { animation: il-swap-b 9s ease-in-out infinite; }
+.il-swap-b { opacity: 0; }
+.slide.on .il-highlight { animation: il-sweep 8s ease-in-out infinite; }
+.slide.on .il-code { animation: il-in 8s ease-in-out infinite; }
+.slide.on .il-code.c2 { animation-delay: 0.8s; }
+.slide.on .il-code.c3 { animation-delay: 1.6s; }
+.slide.on .l1 { animation: il-in 9s ease-in-out infinite; }
+.slide.on .l2 { animation: il-in 9s ease-in-out 1.2s infinite; }
+.slide.on .l3 { animation: il-in 9s ease-in-out 2.4s infinite; }
+.slide.on .il-draw { animation: il-drawpath 9s ease-in-out infinite; }
+.slide.on .il-ring { animation: il-ring 12s ease-in-out infinite; }
+.slide.on .il-bar { animation: il-grow 9s ease-in-out infinite; }
+.slide.on .il-bar.b2 { animation-delay: 0.5s; }
+.slide.on .il-bar.b3 { animation-delay: 1s; }
+.slide.on .il-star { animation: il-star 9s ease-in-out 1s infinite; }
+@media (prefers-reduced-motion: reduce) { .illus * { animation: none !important; } .il-swap-b { opacity: 0; } }

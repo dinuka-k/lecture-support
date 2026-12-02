@@ -863,28 +863,17 @@ body { height: 100%; overflow: hidden; }
 .deco .d-flow { stroke: var(--b-green); stroke-dasharray: 3 4; }
 .deco .d-check { stroke: var(--b-green); stroke-dasharray: 40; }
 
-@keyframes d-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-@keyframes d-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-@keyframes d-bounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-5px); } }
-@keyframes d-flow { to { stroke-dashoffset: -14; } }
-@keyframes d-draw { 0% { stroke-dashoffset: 40; } 40%, 100% { stroke-dashoffset: 0; } }
-@keyframes d-pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
-
-.slide.on .deco .d-cursor { animation: d-blink 1.1s steps(1) infinite; }
-.slide.on .deco .d-rays { animation: d-pulse 2.4s ease-in-out infinite; }
-.slide.on .deco .d-type { animation: d-bounce 1.4s ease-in-out infinite; }
-.slide.on .deco .t2 { animation-delay: 0.18s; }
-.slide.on .deco .t3 { animation-delay: 0.36s; }
-.slide.on .deco .d-flow { animation: d-flow 1.2s linear infinite; }
-.slide.on .deco .d-wave { animation: d-pulse 1.6s ease-in-out infinite; }
-.slide.on .deco .w2 { animation-delay: 0.8s; }
-.slide.on .deco .d-check { animation: d-draw 3s ease-out infinite; }
-.deco .d-node { transform-box: fill-box; transform-origin: center; }
-.slide.on .deco .d-node { animation: d-pop 3s ease-in-out infinite; }
-.slide.on .deco .n2 { animation-delay: 0.4s; }
-.slide.on .deco .n3 { animation-delay: 0.8s; }
-.slide.on .deco .n4 { animation-delay: 1.2s; }
-.slide.on .deco .n5 { animation-delay: 1.6s; }
+/* Calm motion only: a slow float for the icon, and a slow breathe on its accent. */
+@keyframes d-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes d-breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.slide.on .deco svg { animation: d-float 9s ease-in-out infinite; }
+.slide.on .deco .d-acc, .slide.on .deco .d-acc-line, .slide.on .deco .d-cursor, .slide.on .deco .d-rays,
+.slide.on .deco .d-type, .slide.on .deco .d-node, .slide.on .deco .d-flow, .slide.on .deco .d-wave, .slide.on .deco .d-check { animation: d-breathe 7s ease-in-out infinite; }
+.deco .d-check { stroke-dasharray: none; }
+.deco .d-acc { fill: var(--b-green); }
+.deco .d-acc-line { fill: none; stroke: var(--b-green); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.deco .d-num { font: 700 15px var(--mono); fill: currentColor; }
+.deco { opacity: 0.75; }
 @media (prefers-reduced-motion: reduce) { .deco * { animation: none !important; } }
 
 /* Icon spots: chosen per slide (data-deco) so the icon lands in that slide's empty space. */

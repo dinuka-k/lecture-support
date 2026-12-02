@@ -899,3 +899,4 @@ body { height: 100%; overflow: hidden; }
 .deco.lg.mr { top: calc(50% - 42px); }
 .deco.big.v1 { right: 170px; margin-top: -235px; width: 180px; height: 180px; transform: rotate(-6deg); }
 .deco.big.v2 { right: 70px; margin-top: -175px; width: 190px; height: 190px; transform: rotate(5deg); }
+.slide .viva-line { margin-top: 22px; font-size: 30px; font-weight: 780; letter-spacing: -0.01em; color: var(--ink); }

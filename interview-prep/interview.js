@@ -201,6 +201,35 @@
     mark.appendChild(org);
   }
 
+  // Small animated icon per section, in the empty top-right corner of each slide
+  // (larger on the section pages). Purely decorative.
+  const ICONS = {
+    'Mindset': '<path class="d-line" d="M24 40c-5-3-8-8-8-14a16 16 0 0 1 32 0c0 6-3 11-8 14v6H24z"/><path class="d-line" d="M26 52h12"/><g class="d-rays"><path d="M32 2v5M8 12l4 4M56 12l-4 4M2 26h5M57 26h5"/></g>',
+    'Projects': '<rect class="d-line" x="6" y="10" width="52" height="42" rx="6"/><path class="d-line" d="M6 20h52"/><circle class="d-dot" cx="12" cy="15" r="1.6"/><circle class="d-dot" cx="17" cy="15" r="1.6"/><path class="d-code" d="M14 30h18M14 38h28M14 46h12"/><rect class="d-cursor" x="29" y="43" width="3" height="6"/>',
+    'Answering': '<path class="d-line" d="M8 12h48a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H26l-10 10V44H8a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z"/><circle class="d-type t1" cx="22" cy="28" r="3"/><circle class="d-type t2" cx="32" cy="28" r="3"/><circle class="d-type t3" cx="42" cy="28" r="3"/>',
+    'Problem solving': '<text class="d-brace" x="6" y="45">{</text><text class="d-brace" x="44" y="45">}</text><rect class="d-cursor" x="30" y="22" width="4" height="22"/>',
+    'DSA patterns': '<path class="d-line" d="M32 14L16 36M32 14l16 22M16 36l-8 16M16 36l8 16"/><circle class="d-node n1" cx="32" cy="12" r="6"/><circle class="d-node n2" cx="16" cy="36" r="6"/><circle class="d-node n3" cx="48" cy="36" r="6"/><circle class="d-node n4" cx="8" cy="54" r="5"/><circle class="d-node n5" cx="24" cy="54" r="5"/>',
+    'System design': '<rect class="d-line" x="2" y="24" width="16" height="16" rx="3"/><rect class="d-line" x="24" y="24" width="16" height="16" rx="3"/><rect class="d-line" x="46" y="8" width="16" height="16" rx="3"/><rect class="d-line" x="46" y="40" width="16" height="16" rx="3"/><path class="d-flow" d="M18 32h6M40 30l6-14M40 34l6 14"/>',
+    'Practice': '<rect class="d-line" x="24" y="6" width="16" height="30" rx="8"/><path class="d-line" d="M16 30a16 16 0 0 0 32 0M32 46v10M24 56h16"/><path class="d-wave w1" d="M8 22v12"/><path class="d-wave w2" d="M56 22v12"/>',
+    'Wrap-up': '<circle class="d-line" cx="32" cy="32" r="26"/><path class="d-check" d="M20 33l8 8 16-18"/>'
+  };
+  let divN = 0;
+  slides.forEach((s) => {
+    if (s.classList.contains('title-slide') || s.classList.contains('thanks-slide') || s.classList.contains('closing')) return;
+    const icon = ICONS[s.dataset.part];
+    if (!icon) return;
+    const d = document.createElement('div');
+    d.className = 'deco' + (s.classList.contains('divider') ? ' big v' + (divN++ % 3) : '');
+    // data-deco="left,top,size" in slide pixels: a measured empty spot, different on each slide.
+    const at = (s.dataset.deco || '').split(',').map(Number);
+    if (at.length === 3 && !s.classList.contains('divider')) {
+      Object.assign(d.style, { left: at[0] + 'px', top: at[1] + 'px', right: 'auto', width: at[2] + 'px', height: at[2] + 'px' });
+    }
+    d.setAttribute('aria-hidden', 'true');
+    d.innerHTML = '<svg viewBox="0 0 64 64">' + icon + '</svg>';
+    s.appendChild(d);
+  });
+
   DemoShell.initThemeToggle(document.getElementById('btnTheme'));
   DemoShell.initFullscreen(document.getElementById('btnFull'));
 

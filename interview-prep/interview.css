@@ -787,3 +787,30 @@ body { height: 100%; overflow: hidden; }
 .deck:has(.thanks-slide.on) .author-watermark .aw-org { border-left-color: rgba(255, 255, 255, 0.4); }
 .deck:has(.thanks-slide.on) .author-watermark .aw-org img { filter: brightness(0) invert(1); }
 .vs td { text-wrap: balance; }
+
+/* ---------- Advice passed on from colleagues ---------- */
+.advice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; align-content: start; }
+.advice {
+  position: relative;
+  margin: 0;
+  padding: 22px 26px 20px 74px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel-2);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.advice::before {
+  content: "\201C";
+  position: absolute;
+  left: 22px;
+  top: 8px;
+  font: 700 72px/1 Georgia, "Times New Roman", serif;
+  color: var(--accent);
+}
+.advice:nth-child(even)::before { color: var(--violet); }
+.advice blockquote { margin: 0; font-size: 20px; line-height: 1.45; color: var(--ink); }
+.advice figcaption { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.advice figcaption b { color: var(--ink); font-size: 16px; }
+.advice figcaption span { color: var(--muted); }

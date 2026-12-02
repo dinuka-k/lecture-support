@@ -890,23 +890,3 @@ body { height: 100%; overflow: hidden; }
 .deco.big.v2 { right: 70px; margin-top: -175px; width: 190px; height: 190px; transform: rotate(5deg); }
 .slide .viva-line { margin-top: 22px; font-size: 30px; font-weight: 780; letter-spacing: -0.01em; color: var(--ink); }
 
-/* Topic icon at the start of each content headline */
-.head-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  margin: -8px 16px 0 0;
-  vertical-align: middle;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-.head-icon svg { width: 34px; height: 34px; overflow: visible; }
-.head-icon .d-line, .head-icon .d-acc-line { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.head-icon .d-acc-line { stroke: var(--b-green); }
-.head-icon .d-acc { fill: var(--b-green); }
-.head-icon .d-num { font: 700 16px var(--mono); fill: currentColor; }
-.slide.on .head-icon .d-acc, .slide.on .head-icon .d-acc-line { animation: d-breathe 7s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .head-icon * { animation: none !important; } }

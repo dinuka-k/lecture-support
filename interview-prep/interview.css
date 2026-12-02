@@ -830,3 +830,21 @@ body { height: 100%; overflow: hidden; }
 .title-slide .byline.presenter .p-role { font-size: 18px; font-weight: 700; color: var(--accent); }
 .title-slide .byline.presenter .p-edu { font-size: 16px; color: var(--muted); }
 .title-slide .byline.presenter .p-edu { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* Title page illustration: two people talking, a question and an answer. */
+.title-art { position: absolute; right: 70px; top: 150px; width: 300px; height: auto; }
+.ta-bub1 { fill: var(--panel); stroke: var(--b-blue); stroke-width: 3; stroke-linejoin: round; }
+.ta-bub2 { fill: var(--b-green); stroke: var(--b-green); stroke-width: 3; stroke-linejoin: round; }
+.ta-q { font: 800 64px var(--font); fill: var(--b-blue); text-anchor: middle; }
+.ta-code { font: 700 40px var(--mono); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.ta-floor { stroke: var(--line-strong); stroke-width: 2; }
+.ta-desk { fill: var(--b-gray); }
+.ta-leg { stroke: var(--b-gray); stroke-width: 6; stroke-linecap: round; }
+.ta-head, .ta-head2 { fill: #d9a77c; }
+.ta-head2 { fill: #c08657; }
+.ta-p1 { fill: var(--b-dark-blue); }
+.ta-p2 { fill: var(--b-blue); }
+@keyframes ta-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.title-slide.on .ta-b1 { animation: ta-float 4s ease-in-out infinite; }
+.title-slide.on .ta-b2 { animation: ta-float 4s ease-in-out 2s infinite; }
+@media (prefers-reduced-motion: reduce) { .title-slide .ta-b1, .title-slide .ta-b2 { animation: none; } }

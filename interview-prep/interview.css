@@ -815,3 +815,6 @@ body { height: 100%; overflow: hidden; }
 .advice figcaption b { color: var(--ink); font-size: 16px; }
 .advice figcaption span { color: var(--muted); }
 .advice blockquote[lang="si"] { font-family: "Nirmala UI", "Iskoola Pota", "Sinhala Sangam MN", "Noto Sans Sinhala", var(--font); font-size: 22px; line-height: 1.6; }
+.compare { gap: 14px 18px; }
+.compare .box { padding: 16px 20px; }
+.compare .box h3 { font-size: 22px; margin-bottom: 4px; }

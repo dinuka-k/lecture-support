@@ -272,15 +272,20 @@
     const icon = s.classList.contains('divider') ? ICONS[s.dataset.part] : PAGE_ICONS[PAGE_ICON_FOR[s.dataset.title]];
     if (!icon) return;
     const d = document.createElement('div');
-    d.className = 'deco' + (s.classList.contains('divider') ? ' big v' + (divN++ % 3) : '');
-    // data-deco="left,top,size" in slide pixels: a measured empty spot, different on each slide.
-    const at = (s.dataset.deco || '').split(',').map(Number);
-    if (at.length === 3 && !s.classList.contains('divider')) {
-      Object.assign(d.style, { left: at[0] + 'px', top: at[1] + 'px', right: 'auto', width: at[2] + 'px', height: at[2] + 'px' });
+    const head = s.querySelector('.head');
+    if (s.classList.contains('divider') || !head) {
+      d.className = 'deco big v' + (divN++ % 3);
+      d.setAttribute('aria-hidden', 'true');
+      d.innerHTML = '<svg viewBox="0 0 64 64">' + icon + '</svg>';
+      s.appendChild(d);
+      return;
     }
-    d.setAttribute('aria-hidden', 'true');
-    d.innerHTML = '<svg viewBox="0 0 64 64">' + icon + '</svg>';
-    s.appendChild(d);
+    // Content slides: the icon opens the headline, as a marker for the topic.
+    const mark = document.createElement('span');
+    mark.className = 'head-icon';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.innerHTML = '<svg viewBox="0 0 64 64">' + icon + '</svg>';
+    head.prepend(mark);
   });
 
   DemoShell.initThemeToggle(document.getElementById('btnTheme'));

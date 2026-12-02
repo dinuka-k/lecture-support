@@ -184,9 +184,14 @@
     if (n >= 1 && n <= slides.length && n - 1 !== cur) go(n - 1, true);
   });
 
-  // This deck adds the presenter's company to the shared watermark.
+  // This deck adds the presenter's designation and company to the shared watermark.
+  const DESIGNATION = 'Technical Lead';
   const mark = deck.querySelector('.author-watermark');
   if (mark) {
+    const role = document.createElement('span');
+    role.className = 'aw-role';
+    role.textContent = DESIGNATION;
+    mark.querySelector('.aw-name').after(role);
     const org = document.createElement('span');
     org.className = 'aw-org';
     const logo = document.createElement('img');

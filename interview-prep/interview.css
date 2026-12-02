@@ -818,3 +818,14 @@ body { height: 100%; overflow: hidden; }
 .compare { gap: 14px 18px; }
 .compare .box { padding: 16px 20px; }
 .compare .box h3 { font-size: 22px; margin-bottom: 4px; }
+
+/* Designation in the corner credit, and the presenter block on the title page. */
+.deck .author-watermark .aw-role { font-weight: 400; color: var(--muted); }
+.deck .author-watermark .aw-role::before { content: "·"; margin-right: 8px; }
+.deck:has(.thanks-slide.on) .author-watermark .aw-role { color: rgba(255, 255, 255, 0.85); }
+.title-slide .byline.presenter { align-items: flex-start; margin-top: 40px; }
+.title-slide .byline.presenter .dot { margin-top: 7px; }
+.title-slide .byline.presenter > div { display: flex; flex-direction: column; gap: 3px; }
+.title-slide .byline.presenter b { font-size: 21px; }
+.title-slide .byline.presenter .p-role { font-size: 18px; font-weight: 700; color: var(--accent); }
+.title-slide .byline.presenter .p-edu { font-size: 16px; color: var(--muted); }

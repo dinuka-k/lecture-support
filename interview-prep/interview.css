@@ -829,3 +829,4 @@ body { height: 100%; overflow: hidden; }
 .title-slide .byline.presenter b { font-size: 21px; }
 .title-slide .byline.presenter .p-role { font-size: 18px; font-weight: 700; color: var(--accent); }
 .title-slide .byline.presenter .p-edu { font-size: 16px; color: var(--muted); }
+.title-slide .byline.presenter .p-edu { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }

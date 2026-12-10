@@ -959,3 +959,9 @@ body { height: 100%; overflow: hidden; }
 .slide.on .il-bar.b3 { animation-delay: 1s; }
 .slide.on .il-star { animation: il-star 9s ease-in-out 1s infinite; }
 @media (prefers-reduced-motion: reduce) { .illus * { animation: none !important; } .il-swap-b { opacity: 0; } }
+.advice-grid.two { align-content: center; gap: 26px; }
+.advice-grid.two .advice { padding: 34px 34px 30px 92px; gap: 22px; }
+.advice-grid.two .advice::before { left: 28px; top: 16px; font-size: 90px; }
+.advice-grid.two .advice blockquote { font-size: 25px; line-height: 1.5; }
+.advice-grid.two .advice figcaption b { font-size: 18px; }
+.advice .heart { color: var(--b-red); }

@@ -965,3 +965,10 @@ body { height: 100%; overflow: hidden; }
 .advice-grid.two .advice blockquote { font-size: 25px; line-height: 1.5; }
 .advice-grid.two .advice figcaption b { font-size: 18px; }
 .advice .heart { color: var(--b-red); }
+/* Six messages on one page: three columns, quote mark above the text. */
+.advice-grid.six { grid-template-columns: repeat(3, 1fr); gap: 16px; align-content: stretch; }
+.advice-grid.six .advice { padding: 44px 20px 16px 20px; gap: 10px; }
+.advice-grid.six .advice::before { left: 18px; top: 4px; font-size: 52px; }
+.advice-grid.six .advice blockquote { font-size: 17px; line-height: 1.45; }
+.advice-grid.six .advice figcaption { font-size: 13.5px; }
+.advice-grid.six .advice figcaption b { font-size: 15px; }

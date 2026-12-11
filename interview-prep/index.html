@@ -825,6 +825,26 @@
           <aside class="notes"><p>Section change: part 05 of 07, DSA patterns.</p></aside>
         </section>
 
+        <section class="slide" data-part="DSA patterns" data-title="Why data structures and algorithms go together">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">Data structures and algorithms are <em>two halves</em> of one solution</h2>
+          <div class="cols ds-defs">
+            <div class="box accent f"><h3>Data structure</h3><p class="small"><b>How you store and organise</b> the data: array, hash set, tree, queue...</p></div>
+            <div class="box violet f"><h3>Algorithm</h3><p class="small"><b>The steps</b> that work on that data to solve the problem: search, sort, traverse...</p></div>
+          </div>
+          <p class="ds-q f">Same problem, <b>find a book</b>, three ways to store it:</p>
+          <table class="ds-table">
+            <thead><tr><th>Like a library where books are...</th><th>Data structure</th><th>Algorithm it allows</th><th>Cost</th></tr></thead>
+            <tbody>
+              <tr class="f"><td>in one big pile</td><td>Unsorted array</td><td>Check every book</td><td><b>O(n)</b></td></tr>
+              <tr class="f"><td>sorted on shelves by title</td><td>Sorted array</td><td>Binary search</td><td><b>O(log n)</b></td></tr>
+              <tr class="f"><td>listed in a catalogue with the exact shelf</td><td>Hash set / map</td><td>Direct lookup</td><td><b>O(1)</b></td></tr>
+            </tbody>
+          </table>
+          <p class="mt-auto f" style="font-size:22px;font-weight:750;color:var(--accent)">The structure you choose decides which algorithm is possible, and how fast it is.</p>
+          <aside class="notes"><p>That is why they are always taught and asked together: you cannot pick a good algorithm without the right structure, and a structure is only useful for the algorithms it makes fast. Every pattern on the next pages is a structure and an algorithm working as a pair: hash map plus lookup, sorted array plus two pointers, queue plus BFS.</p></aside>
+        </section>
+
         <section class="slide" data-part="DSA patterns" data-title="Learn patterns, not problems">
           <div class="kicker"><b>05</b>DSA patterns</div>
           <h2 class="head"><em>Recognise patterns</em>, do not memorise solutions</h2>

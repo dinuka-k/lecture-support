@@ -1122,3 +1122,14 @@ body { height: 100%; overflow: hidden; }
 .to-pro { color: var(--good); font-weight: 650; }
 .to-con { color: var(--bad); font-weight: 650; }
 .to-verdict { margin-top: 16px; }
+
+/* ---------- Data structures and algorithms page ---------- */
+.ds-defs { gap: 22px; }
+.ds-defs h3 { font-size: 21px; }
+.slide .ds-q { margin: 18px 0 8px; font-size: 19px; color: var(--ink-2); }
+.ds-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 18px; }
+.ds-table th { padding: 8px 14px; text-align: left; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+.ds-table td { padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.ds-table td:nth-child(2) { color: var(--ink); font-weight: 700; }
+.ds-table td:last-child b { font-family: var(--mono); color: var(--accent); }
+.ds-table tr:last-child td { border-bottom: 0; }

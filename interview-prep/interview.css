@@ -1014,3 +1014,11 @@ body { height: 100%; overflow: hidden; }
 .qz-n { font: 800 14px var(--mono); color: var(--accent); }
 .qz p { font-size: 19px; color: var(--ink); line-height: 1.4; }
 .qz-a { margin-top: auto; align-self: flex-start; padding: 5px 14px; border-radius: 999px; background: var(--b-green); color: #fff; font-weight: 750; font-size: 17px; }
+/* Quiz reveal: the answer, the reason, and the signal words light up */
+.qz { min-height: 0; padding: 16px 18px; gap: 8px; }
+.qz p { font-size: 18px; }
+.qz mark { background: none; color: inherit; border-radius: 4px; padding: 0 2px; transition: background 0.35s, color 0.35s; }
+.qz:has(.qz-r.shown) mark { background: color-mix(in srgb, var(--b-gold) 45%, transparent); color: var(--ink); }
+.qz-r { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.qz-r .qz-a { margin-top: 0; }
+.qz-why { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }

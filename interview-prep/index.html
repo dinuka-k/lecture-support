@@ -952,14 +952,14 @@
           <div class="kicker"><b>05</b>DSA patterns · quick quiz</div>
           <h2 class="head">Name that pattern: <em>shout it out</em></h2>
           <div class="quiz-grid">
-            <div class="qz"><span class="qz-n">1</span><p>Find the longest substring with no repeating characters.</p><span class="qz-a f">Sliding window</span></div>
-            <div class="qz"><span class="qz-n">2</span><p>A sorted array: find two numbers that add up to a target.</p><span class="qz-a f">Two pointers</span></div>
-            <div class="qz"><span class="qz-n">3</span><p>Check that every bracket in <code>{[()]}</code> closes in the right order.</p><span class="qz-a f">Stack</span></div>
-            <div class="qz"><span class="qz-n">4</span><p>Minimum number of moves for a knight to reach a square.</p><span class="qz-a f">BFS</span></div>
-            <div class="qz"><span class="qz-n">5</span><p>Builds 1 to n: find the first one that broke the tests.</p><span class="qz-a f">Binary search</span></div>
-            <div class="qz"><span class="qz-n">6</span><p>Find any number that appears twice in a list.</p><span class="qz-a f">Hash map</span></div>
+            <div class="qz"><span class="qz-n">1</span><p>Find the <mark>longest substring</mark> with <mark>no repeating</mark> characters.</p><div class="qz-r f"><span class="qz-a">Sliding window</span><span class="qz-why">"Longest substring" means a contiguous range: grow the window on the right, shrink it on the left when a character repeats.</span></div></div>
+            <div class="qz"><span class="qz-n">2</span><p>A <mark>sorted</mark> array: find <mark>two numbers</mark> that add up to a target.</p><div class="qz-r f"><span class="qz-a">Two pointers</span><span class="qz-why">Sorted plus a pair: start at both ends, and the sum tells you which side to move.</span></div></div>
+            <div class="qz"><span class="qz-n">3</span><p>Check that every <mark>bracket</mark> in <code>{[()]}</code> closes in the <mark>right order</mark>.</p><div class="qz-r f"><span class="qz-a">Stack</span><span class="qz-why">The last bracket opened must close first: last in, first out.</span></div></div>
+            <div class="qz"><span class="qz-n">4</span><p><mark>Minimum number of moves</mark> for a knight to reach a square.</p><div class="qz-r f"><span class="qz-a">BFS</span><span class="qz-why">"Minimum moves" is a shortest path in steps: explore level by level.</span></div></div>
+            <div class="qz"><span class="qz-n">5</span><p>Builds 1 to n: find the <mark>first one</mark> that broke the tests.</p><div class="qz-r f"><span class="qz-a">Binary search</span><span class="qz-why">Builds are in order and pass, pass, fail, fail: halve the range to find the first fail.</span></div></div>
+            <div class="qz"><span class="qz-n">6</span><p>Find any number that <mark>appears twice</mark> in a list.</p><div class="qz-r f"><span class="qz-a">Hash map</span><span class="qz-why">"Appears twice" means "have I seen it before?": a set answers that in O(1).</span></div></div>
           </div>
-          <aside class="notes"><p>Read each problem, give the room five seconds to call out the pattern, then click to reveal. Ask "which words gave it away?" each time.</p></aside>
+          <aside class="notes"><p>Read each problem, give the room five seconds to call out the pattern, then click to reveal. The reveal highlights the words that gave it away and says why.</p></aside>
         </section>
 
         <section class="slide" data-part="DSA patterns" data-title="Stuck, edge cases and Java pitfalls">

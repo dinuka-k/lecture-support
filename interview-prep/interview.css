@@ -1084,3 +1084,7 @@ body { height: 100%; overflow: hidden; }
 .talk-script { font-size: 23px; gap: 18px; margin-top: 6px; }
 .talk-script .step { grid-template-columns: 136px 1fr; }
 .talk-script .step .tag { font-size: 13px; padding: 4px 10px; }
+.ex2 .scene { gap: 6px; }
+.ex2 .room { width: 78%; align-self: center; }
+.slide.ex2 .scenes.tight .room { width: 64%; }
+.slide.ex2 .bub { font-size: 15.5px; padding: 8px 13px; }

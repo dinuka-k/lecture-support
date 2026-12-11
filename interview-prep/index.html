@@ -111,7 +111,7 @@
             <div class="item"><span class="n">02</span><span class="t">Projects &amp; CV</span><span class="d">Your contribution is your experience</span><span class="time">10 min</span></div>
             <div class="item"><span class="n">03</span><span class="t">Answering well</span><span class="d">Answer first, honesty, the right length</span><span class="time">10 min</span></div>
             <div class="item"><span class="n">04</span><span class="t">Problem solving</span><span class="d">Thinking aloud, three worked problems</span><span class="time">14 min</span></div>
-            <div class="item"><span class="n">05</span><span class="t">DSA patterns</span><span class="d">Recognise, do not memorise</span><span class="time">6 min</span></div>
+            <div class="item"><span class="n">05</span><span class="t">DSA patterns</span><span class="d">Signals, four patterns, a quiz</span><span class="time">18 min</span></div>
             <div class="item"><span class="n">06</span><span class="t">System design</span><span class="d">Everything is a trade-off</span><span class="time">7 min</span></div>
             <div class="item"><span class="n">07</span><span class="t">Practice &amp; AI</span><span class="d">Mocks, AI as a coach, your plan</span><span class="time">7 min</span></div>
             <div class="item" style="background:var(--accent-soft)"><span class="n">?</span><span class="t">Q&amp;A</span><span class="d">Anything you want to ask</span><span class="time">rest</span></div>
@@ -783,6 +783,218 @@
         </section>
 
         <!-- 22 · System design is trade-offs -->
+        <section class="slide" data-part="DSA patterns" data-title="Crack a DSA question in six moves">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">Crack a DSA question in <em>six moves</em></h2>
+          <div class="flow">
+            <div class="st f"><div class="n">1</div><div class="t">Read</div><div class="d">The problem and the limits on n. Ask about edge cases.</div></div>
+            <div class="st f"><div class="n">2</div><div class="t">Spot signals</div><div class="d">Sorted? Contiguous? Pairs? Levels? Top k?</div></div>
+            <div class="st f"><div class="n">3</div><div class="t">Pick a pattern</div><div class="d">Match the signal to a pattern you know.</div></div>
+            <div class="st f"><div class="n">4</div><div class="t">Brute force</div><div class="d">Say the simple way and its cost first.</div></div>
+            <div class="st f"><div class="n">5</div><div class="t">Apply</div><div class="d">Use the pattern's template, adapted to this problem.</div></div>
+            <div class="st f"><div class="n">6</div><div class="t">Test edges</div><div class="d">Empty, one item, duplicates, negatives, large n.</div></div>
+          </div>
+          <div class="box accent f" style="margin-top:22px">
+            <h3>The skill is step 2 and 3</h3>
+            <p class="small">Most interview problems are a known pattern in a new story. Once you can see the signal, the solution is a template you have written many times.</p>
+          </div>
+          <aside class="notes"><p>This is the bridge between the patterns list and actually solving. The next pages show the signals, then four patterns in action with Java templates.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Signal words tell you the pattern">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">The problem's <em>words</em> tell you the pattern</h2>
+          <table class="sig f">
+            <thead><tr><th>If the problem says...</th><th>Think</th><th>Classic example</th></tr></thead>
+            <tbody>
+              <tr><td>"sorted array", "find a pair", "reverse in place"</td><td><b>Two pointers</b></td><td>Pair sum in a sorted array</td></tr>
+              <tr><td>"longest / shortest contiguous subarray or substring"</td><td><b>Sliding window</b></td><td>Longest substring without repeats</td></tr>
+              <tr><td>"seen before", "count", "duplicates", "pairs"</td><td><b>Hash map</b></td><td>Two sum, first repeated item</td></tr>
+              <tr><td>"sorted" or "smallest value that works"</td><td><b>Binary search</b></td><td>Search in sorted array, first bad version</td></tr>
+              <tr><td>"matching brackets", "undo", "next greater"</td><td><b>Stack</b></td><td>Valid parentheses</td></tr>
+              <tr><td>"shortest path", "minimum steps", "level by level"</td><td><b>BFS</b></td><td>Shortest path in a grid</td></tr>
+              <tr><td>"all paths", "connected regions", "islands"</td><td><b>DFS</b></td><td>Number of islands</td></tr>
+              <tr><td>"top k", "k-th largest", "merge sorted lists"</td><td><b>Heap</b></td><td>K largest elements</td></tr>
+              <tr><td>"number of ways", "best choice" with repeated subproblems</td><td><b>Dynamic programming</b></td><td>Climbing stairs, coin change</td></tr>
+            </tbody>
+          </table>
+          <aside class="notes"><p>Good page for students to photograph. Read two or three rows aloud and connect them to problems they have seen in labs.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Pattern: two pointers">
+          <div class="kicker"><b>05</b>DSA patterns · Two pointers</div>
+          <h2 class="head">Two pointers: walk in from <em>both ends</em></h2>
+          <p class="problem">Sorted array, find two numbers that add up to <code>10</code>.</p>
+          <div class="cols pat-cols">
+            <div class="stack">
+              <div class="arrviz" data-arr="1,3,4,6,8,11"></div>
+              <ol class="vsteps">
+              <li class="vstep f" data-l="0" data-r="5">1 + 11 = 12, too big: move R left</li>
+              <li class="vstep f" data-l="0" data-r="4">1 + 8 = 9, too small: move L right</li>
+              <li class="vstep f" data-l="1" data-r="4">3 + 8 = 11, too big: move R left</li>
+              <li class="vstep f" data-l="1" data-r="3">3 + 6 = 9, too small: move L right</li>
+              <li class="vstep f" data-l="2" data-r="3" data-found="2,3">4 + 6 = 10: found it</li>
+              </ol>
+              <p class="cost">Brute force O(n²) · two pointers <b>O(n)</b>, O(1) memory</p>
+            </div>
+            <pre class="code java"><span class="k">int</span>[] pairSum(<span class="k">int</span>[] a, <span class="k">int</span> target) {
+    <span class="k">int</span> l = 0, r = a.length - 1;
+    <span class="k">while</span> (l &lt; r) {
+        <span class="k">int</span> sum = a[l] + a[r];
+        <span class="k">if</span> (sum == target) <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[] { l, r };
+        <span class="k">if</span> (sum &lt; target) l++;   <span class="c">// need bigger</span>
+        <span class="k">else</span> r--;                <span class="c">// need smaller</span>
+    }
+    <span class="k">return</span> <span class="k">new</span> <span class="k">int</span>[0];
+}</pre>
+          </div>
+          <aside class="notes"><p>Because the array is sorted, one comparison tells us which pointer to move. Same idea: reverse a string, remove duplicates, container with most water.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Pattern: sliding window">
+          <div class="kicker"><b>05</b>DSA patterns · Sliding window</div>
+          <h2 class="head">Sliding window: <em>add one, drop one</em></h2>
+          <p class="problem">Largest sum of any <code>3</code> consecutive numbers.</p>
+          <div class="cols pat-cols">
+            <div class="stack">
+              <div class="arrviz" data-arr="2,1,5,1,3,2"></div>
+              <ol class="vsteps">
+              <li class="vstep f" data-win="0,2">First window 2 + 1 + 5 = 8. Best = 8</li>
+              <li class="vstep f" data-win="1,3">Add 1, drop 2: sum 7</li>
+              <li class="vstep f" data-win="2,4">Add 3, drop 1: sum 9. Best = 9</li>
+              <li class="vstep f" data-win="2,4" data-found="2,3,4">Last window 1 + 3 + 2 = 6. Answer: 9 (5 + 1 + 3)</li>
+              </ol>
+              <p class="cost">Brute force O(n·k) · sliding window <b>O(n)</b></p>
+            </div>
+            <pre class="code java"><span class="k">int</span> maxSumOfK(<span class="k">int</span>[] a, <span class="k">int</span> k) {
+    <span class="k">int</span> sum = 0;
+    <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; k; i++) sum += a[i];
+    <span class="k">int</span> best = sum;
+    <span class="k">for</span> (<span class="k">int</span> i = k; i &lt; a.length; i++) {
+        sum += a[i] - a[i - k];  <span class="c">// add new, drop old</span>
+        best = Math.max(best, sum);
+    }
+    <span class="k">return</span> best;
+}</pre>
+          </div>
+          <aside class="notes"><p>Fixed-size window here. For "longest substring without repeating characters" the window grows on the right and shrinks on the left, with a set to track what is inside.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Pattern: binary search">
+          <div class="kicker"><b>05</b>DSA patterns · Binary search</div>
+          <h2 class="head">Binary search: <em>halve</em> the search space</h2>
+          <p class="problem">Find <code>23</code> in a sorted array.</p>
+          <div class="cols pat-cols">
+            <div class="stack">
+              <div class="arrviz small" data-arr="2,5,8,12,16,23,38,56,72,91"></div>
+              <ol class="vsteps">
+              <li class="vstep f" data-lo="0" data-hi="9" data-mid="4">mid = 16, smaller than 23: search right half</li>
+              <li class="vstep f" data-lo="5" data-hi="9" data-mid="7">mid = 56, bigger than 23: search left half</li>
+              <li class="vstep f" data-lo="5" data-hi="6" data-mid="5" data-found="5">mid = 23: found in 3 steps, not 6</li>
+              </ol>
+              <p class="cost">Linear scan O(n) · binary search <b>O(log n)</b>: a million items in about 20 steps</p>
+            </div>
+            <pre class="code java"><span class="k">int</span> search(<span class="k">int</span>[] a, <span class="k">int</span> target) {
+    <span class="k">int</span> lo = 0, hi = a.length - 1;
+    <span class="k">while</span> (lo &lt;= hi) {
+        <span class="k">int</span> mid = lo + (hi - lo) / 2;  <span class="c">// no overflow</span>
+        <span class="k">if</span> (a[mid] == target) <span class="k">return</span> mid;
+        <span class="k">if</span> (a[mid] &lt; target) lo = mid + 1;
+        <span class="k">else</span> hi = mid - 1;
+    }
+    <span class="k">return</span> -1;
+}</pre>
+          </div>
+          <aside class="notes"><p>Also "binary search on the answer": when the question asks for the smallest value that works, such as minimum capacity or first bad version, search over the possible answers instead of the array.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Pattern: BFS">
+          <div class="kicker"><b>05</b>DSA patterns · BFS</div>
+          <h2 class="head">BFS: explore <em>level by level</em> for the shortest path</h2>
+          <p class="problem">Fewest steps from <code>S</code> to <code>T</code> in a grid. Dark cells are walls.</p>
+          <div class="cols pat-cols">
+            <div class="stack">
+              <div class="gridviz" data-grid="S..#../.#.#.#/.#...#/...#.T"></div>
+              <ol class="vsteps">
+              <li class="vstep f" data-lvl="0">Start at S, distance 0</li>
+              <li class="vstep f" data-lvl="2">Everything 1 and 2 steps away</li>
+              <li class="vstep f" data-lvl="4">The wave spreads around the walls</li>
+              <li class="vstep f" data-lvl="6">Still spreading, nothing visited twice</li>
+              <li class="vstep f" data-lvl="8">T reached in 8 steps: the first time we see it is the shortest</li>
+              </ol>
+              <p class="cost">Each cell visited once: <b>O(rows × cols)</b></p>
+            </div>
+            <pre class="code java bfs-code"><span class="k">int</span> bfs(<span class="k">int</span>[][] g, <span class="k">int</span> sr, <span class="k">int</span> sc, <span class="k">int</span> tr, <span class="k">int</span> tc) {
+  <span class="k">int</span>[][] dist = <span class="k">new</span> <span class="k">int</span>[g.length][g[0].length];
+  <span class="k">for</span> (<span class="k">int</span>[] row : dist) Arrays.fill(row, -1);
+  Deque&lt;<span class="k">int</span>[]&gt; q = <span class="k">new</span> ArrayDeque&lt;&gt;();
+  q.add(<span class="k">new</span> <span class="k">int</span>[] { sr, sc }); dist[sr][sc] = 0;
+  <span class="k">int</span>[][] dirs = { {1,0}, {-1,0}, {0,1}, {0,-1} };
+  <span class="k">while</span> (!q.isEmpty()) {
+    <span class="k">int</span>[] c = q.poll();
+    <span class="k">if</span> (c[0] == tr &amp;&amp; c[1] == tc) <span class="k">return</span> dist[tr][tc];
+    <span class="k">for</span> (<span class="k">int</span>[] d : dirs) {
+      <span class="k">int</span> r = c[0] + d[0], k = c[1] + d[1];
+      <span class="k">if</span> (r &lt; 0 || k &lt; 0 || r &gt;= g.length || k &gt;= g[0].length
+          || g[r][k] == 1 || dist[r][k] != -1) <span class="k">continue</span>;
+      dist[r][k] = dist[c[0]][c[1]] + 1;
+      q.add(<span class="k">new</span> <span class="k">int</span>[] { r, k });
+    }
+  }
+  <span class="k">return</span> -1;
+}</pre>
+          </div>
+          <aside class="notes"><p>A queue gives level-by-level order, so the first time BFS reaches T is the shortest path. Same template: rotting oranges, word ladder, minimum knight moves. Swap the queue for recursion and you get DFS.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Name that pattern">
+          <div class="kicker"><b>05</b>DSA patterns · quick quiz</div>
+          <h2 class="head">Name that pattern: <em>shout it out</em></h2>
+          <div class="quiz-grid">
+            <div class="qz"><span class="qz-n">1</span><p>Find the longest substring with no repeating characters.</p><span class="qz-a f">Sliding window</span></div>
+            <div class="qz"><span class="qz-n">2</span><p>A sorted array: find two numbers that add up to a target.</p><span class="qz-a f">Two pointers</span></div>
+            <div class="qz"><span class="qz-n">3</span><p>Check that every bracket in <code>{[()]}</code> closes in the right order.</p><span class="qz-a f">Stack</span></div>
+            <div class="qz"><span class="qz-n">4</span><p>Minimum number of moves for a knight to reach a square.</p><span class="qz-a f">BFS</span></div>
+            <div class="qz"><span class="qz-n">5</span><p>Builds 1 to n: find the first one that broke the tests.</p><span class="qz-a f">Binary search</span></div>
+            <div class="qz"><span class="qz-n">6</span><p>Find any number that appears twice in a list.</p><span class="qz-a f">Hash map</span></div>
+          </div>
+          <aside class="notes"><p>Read each problem, give the room five seconds to call out the pattern, then click to reveal. Ask "which words gave it away?" each time.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Stuck, edge cases and Java pitfalls">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">When you are stuck, and what to check <em>before "done"</em></h2>
+          <div class="cols c3 stretch">
+            <div class="box accent f"><h3>Stuck? Try</h3><ul class="ticks tight small">
+              <li>A smaller example by hand</li><li>Sorting the input first</li><li>A hash map for "seen before"</li><li>Finding the repeated work</li><li>Solving an easier version</li><li>Drawing it</li></ul></div>
+            <div class="box f"><h3>Edge cases</h3><ul class="ticks tight small">
+              <li>Empty input</li><li>One element</li><li>All the same values</li><li>Negatives and zero</li><li>Already sorted, or reversed</li><li>Largest n allowed</li></ul></div>
+            <div class="box warn f"><h3>Java pitfalls</h3><ul class="ticks tight small">
+              <li><code>int</code> overflow: use <code>long</code></li><li>Off-by-one in loop bounds</li><li><code>==</code> vs <code>.equals()</code> on Strings</li><li>Changing a list while looping</li><li><code>ArrayDeque</code> for stack and queue</li></ul></div>
+          </div>
+          <aside class="notes"><p>Say the stuck checklist out loud in the interview: "Let me try a smaller example" is thinking aloud and often unlocks the pattern.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Online tests and how to practise DSA">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">Online tests, and how to <em>practise</em> DSA</h2>
+          <div class="cols">
+            <div class="box f"><h3>In the online test</h3><ul class="ticks tight small">
+              <li>Read the limits on n first: they tell you the speed you need</li>
+              <li>Run the sample tests before submitting</li>
+              <li>A correct slow solution beats nothing: partial marks count</li>
+              <li>Java: <code>BufferedReader</code> is faster than <code>Scanner</code> for big input</li>
+              <li>Watch the clock: move on, then come back</li></ul></div>
+            <div class="box good f"><h3>How to practise</h3><ul class="ticks tight small">
+              <li>Pick one list, such as NeetCode 150 or LeetCode Top Interview 150</li>
+              <li>Go pattern by pattern, the most-asked first</li>
+              <li>Give each problem 25 to 30 minutes, then read the solution</li>
+              <li>Re-solve it two days later without looking</li>
+              <li>Keep a sheet: problem, pattern, the signal you missed</li></ul></div>
+          </div>
+          <aside class="notes"><p>Quality over count: 60 to 80 problems understood well beat 300 rushed. The two-week plan later puts one most-asked pattern on each day.</p></aside>
+        </section>
+
         <section class="slide divider center" data-part="System design" data-title="Part 06 · System design">
           <div class="dv-num">06</div>
           <h2 class="dv-title">System design</h2>

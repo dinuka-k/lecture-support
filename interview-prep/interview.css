@@ -972,3 +972,45 @@ body { height: 100%; overflow: hidden; }
 .advice-grid.six .advice blockquote { font-size: 17px; line-height: 1.45; }
 .advice-grid.six .advice figcaption { font-size: 13.5px; }
 .advice-grid.six .advice figcaption b { font-size: 15px; }
+
+/* ---------- DSA: signal table ---------- */
+.sig { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 17px; }
+.sig th { padding: 8px 14px; text-align: left; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+.sig td { padding: 8px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+.sig td:nth-child(2) b { color: var(--accent); white-space: nowrap; }
+.sig td:nth-child(3) { color: var(--muted); font-size: 15px; }
+.sig tr:last-child td { border-bottom: 0; }
+
+/* ---------- DSA: pattern pages ---------- */
+.pat-cols { grid-template-columns: 1fr 1.05fr; gap: 26px; }
+.pat-cols .code.java { align-self: start; }
+.arrviz { display: flex; gap: 8px; margin: 4px 0 8px; }
+.av-cell { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.av-v { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--panel); font: 700 21px var(--mono); color: var(--ink); transition: background 0.35s, border-color 0.35s, opacity 0.35s; }
+.arrviz.small .av-v { width: 42px; height: 46px; font-size: 17px; }
+.av-i { font: 12px var(--mono); color: var(--muted); }
+.av-tag { height: 18px; font: 800 13px var(--mono); color: var(--accent); }
+.av-cell.ptr .av-v { border-color: var(--accent); background: var(--accent-soft); }
+.av-cell.in-win .av-v { border-color: var(--b-green); background: color-mix(in srgb, var(--b-green) 22%, var(--panel)); }
+.av-cell.out .av-v { opacity: 0.3; }
+.av-cell.found .av-v { border-color: var(--b-green); background: var(--b-green); color: #fff; }
+.vsteps { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 16.5px; color: var(--ink-2); }
+.vsteps li.shown:last-child, .vsteps li.shown:has(+ li:not(.shown)) { color: var(--ink); font-weight: 700; }
+.cost { margin-top: 6px !important; font-size: 16px; color: var(--muted); }
+.cost b { color: var(--b-green); }
+.gridviz { display: grid; gap: 4px; width: 330px; margin: 2px 0 6px; }
+.gv-cell { aspect-ratio: 1; border-radius: 7px; border: 1.5px solid var(--line-strong); background: var(--panel); display: grid; place-items: center; font: 700 14px var(--mono); color: var(--ink-2); transition: background 0.35s; }
+.gv-cell.wall { background: var(--ink-2); border-color: var(--ink-2); }
+.gv-cell.seen { background: var(--accent-soft); border-color: var(--accent); }
+.gv-cell.front { background: color-mix(in srgb, var(--accent) 35%, var(--panel)); }
+.gv-cell.start { background: var(--b-blue); border-color: var(--b-blue); color: #fff; }
+.gv-cell.target { border-color: var(--b-green); color: var(--b-green); }
+.gv-cell.target.reached { background: var(--b-green); color: #fff; }
+.code.java.bfs-code { font-size: 12.5px; }
+
+/* ---------- DSA: quiz ---------- */
+.quiz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; flex: 1; min-height: 0; align-content: start; }
+.qz { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); min-height: 190px; }
+.qz-n { font: 800 14px var(--mono); color: var(--accent); }
+.qz p { font-size: 19px; color: var(--ink); line-height: 1.4; }
+.qz-a { margin-top: auto; align-self: flex-start; padding: 5px 14px; border-radius: 999px; background: var(--b-green); color: #fff; font-weight: 750; font-size: 17px; }

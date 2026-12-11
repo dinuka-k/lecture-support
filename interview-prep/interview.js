@@ -30,6 +30,69 @@
   let cur = 0;   // slide index
   let step = 0;  // how many builds of the current slide are shown
 
+  /* ---------- Step-by-step pattern visualisations ----------
+     An .arrviz draws an array from data-arr; a .gridviz draws a BFS grid from data-grid.
+     Each build step (.vstep) carries the state to show: data-l, data-r, data-mid,
+     data-lo/data-hi (search range), data-win="from,to", data-found, data-lvl. */
+  const vizSlides = slides.filter((s) => s.querySelector('.arrviz, .gridviz'));
+  vizSlides.forEach((s) => {
+    s.querySelectorAll('.arrviz').forEach((v) => {
+      v.innerHTML = v.dataset.arr.split(',').map((x, i) =>
+        '<div class="av-cell"><span class="av-v">' + x.trim() + '</span><span class="av-i">' + i + '</span><span class="av-tag"></span></div>').join('');
+    });
+    s.querySelectorAll('.gridviz').forEach((v) => {
+      const rows = v.dataset.grid.split('/');
+      const g = rows.map((r) => r.split(''));
+      const R = g.length, C = g[0].length;
+      let S, T;
+      g.forEach((row, r) => row.forEach((ch, c) => { if (ch === 'S') S = [r, c]; if (ch === 'T') T = [r, c]; }));
+      const dist = g.map((row) => row.map(() => -1));
+      const q = [S]; dist[S[0]][S[1]] = 0;
+      while (q.length) {
+        const [r, c] = q.shift();
+        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
+          const nr = r + dr, nc = c + dc;
+          if (nr < 0 || nc < 0 || nr >= R || nc >= C || g[nr][nc] === '#' || dist[nr][nc] !== -1) return;
+          dist[nr][nc] = dist[r][c] + 1; q.push([nr, nc]);
+        });
+      }
+      v.style.gridTemplateColumns = 'repeat(' + C + ', 1fr)';
+      v.innerHTML = g.map((row, r) => row.map((ch, c) => '<div class="gv-cell' + (ch === '#' ? ' wall' : '') + (ch === 'S' ? ' start' : '') + (ch === 'T' ? ' target' : '') +
+        '" data-d="' + dist[r][c] + '">' + (ch === 'S' ? 'S' : ch === 'T' ? 'T' : '') + '</div>').join('')).join('');
+    });
+  });
+  function updateViz(s) {
+    const shown = s.querySelectorAll('.vstep.shown');
+    const st = shown.length ? shown[shown.length - 1].dataset : {};
+    s.querySelectorAll('.arrviz').forEach((v) => {
+      const cells = v.querySelectorAll('.av-cell');
+      const num = (k) => (st[k] === undefined ? -1 : Number(st[k]));
+      const win = st.win ? st.win.split(',').map(Number) : null;
+      cells.forEach((cell, i) => {
+        const tags = [];
+        if (i === num('l')) tags.push('L');
+        if (i === num('r')) tags.push('R');
+        if (i === num('mid')) tags.push('mid');
+        cell.querySelector('.av-tag').textContent = tags.join(' ');
+        cell.classList.toggle('ptr', tags.length > 0);
+        cell.classList.toggle('in-win', !!win && i >= win[0] && i <= win[1]);
+        cell.classList.toggle('out', st.lo !== undefined && (i < num('lo') || i > num('hi')));
+        cell.classList.toggle('found', st.found !== undefined && st.found.split(',').map(Number).includes(i));
+      });
+    });
+    s.querySelectorAll('.gridviz').forEach((v) => {
+      const lvl = st.lvl === undefined ? -1 : Number(st.lvl);
+      v.querySelectorAll('.gv-cell').forEach((cell) => {
+        const d = Number(cell.dataset.d);
+        const on = d >= 0 && d <= lvl && !cell.classList.contains('wall');
+        cell.classList.toggle('seen', on);
+        cell.classList.toggle('front', on && d === lvl);
+        if (!cell.classList.contains('start') && !cell.classList.contains('target')) cell.textContent = on ? d : '';
+        if (cell.classList.contains('target')) cell.classList.toggle('reached', on);
+      });
+    });
+  }
+
   /* ---------- Scaling ---------- */
 
   function fit() {
@@ -61,6 +124,7 @@
     slides.forEach((s, i) => {
       if (i !== cur) builds[i].forEach((el) => el.classList.toggle('shown', i < cur));
     });
+    vizSlides.forEach(updateViz);
 
     const total = builds[cur].length;
     const part = slides[cur].dataset.part || '';

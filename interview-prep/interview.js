@@ -34,7 +34,7 @@
      An .arrviz draws an array from data-arr; a .gridviz draws a BFS grid from data-grid.
      Each build step (.vstep) carries the state to show: data-l, data-r, data-mid,
      data-lo/data-hi (search range), data-win="from,to", data-found, data-lvl. */
-  const vizSlides = slides.filter((s) => s.querySelector('.arrviz, .gridviz'));
+  const vizSlides = slides.filter((s) => s.querySelector('.arrviz, .gridviz, .bd-panel'));
   vizSlides.forEach((s) => {
     s.querySelectorAll('.arrviz').forEach((v) => {
       v.innerHTML = v.dataset.arr.split(',').map((x, i) =>
@@ -79,6 +79,19 @@
         cell.classList.toggle('out', st.lo !== undefined && (i < num('lo') || i > num('hi')));
         cell.classList.toggle('found', st.found !== undefined && st.found.split(',').map(Number).includes(i));
       });
+    });
+    s.querySelectorAll('.bd-panel').forEach((p) => {
+      const k = s.querySelectorAll('.vstep.shown').length;
+      const order = p.dataset.order.split('');
+      const states = p.dataset.states.split('|');
+      p.querySelectorAll('.tv-node').forEach((g) => {
+        const idx = order.indexOf(g.dataset.n);
+        g.classList.toggle('visited', idx < k);
+        g.classList.toggle('current', idx === k - 1);
+        g.querySelector('.tv-ord').textContent = idx < k ? idx + 1 : '';
+      });
+      p.querySelector('.bd-order').textContent = order.slice(0, k).join(' ');
+      p.querySelector('.bd-state').textContent = k ? states[k - 1] : (p.querySelector('.bd-state').dataset.empty || p.querySelector('.bd-state').textContent);
     });
     s.querySelectorAll('.gridviz').forEach((v) => {
       const lvl = st.lvl === undefined ? -1 : Number(st.lvl);

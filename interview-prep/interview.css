@@ -1022,3 +1022,27 @@ body { height: 100%; overflow: hidden; }
 .qz-r { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
 .qz-r .qz-a { margin-top: 0; }
 .qz-why { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+
+/* ---------- BFS vs DFS ---------- */
+.bd-cols { gap: 22px; align-items: stretch; }
+.bd-panel { display: flex; flex-direction: column; gap: 6px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel-2); }
+.bd-title { font-size: 17px; color: var(--ink-2); display: flex; align-items: center; gap: 10px; }
+.treeviz { width: 100%; max-width: 300px; height: auto; align-self: center; }
+.tv-edge { stroke: var(--line-strong); stroke-width: 2.5; }
+.tv-node circle { fill: var(--panel); stroke: var(--line-strong); stroke-width: 2.5; transition: fill 0.3s, stroke 0.3s; }
+.tv-node text { font: 700 15px var(--mono); fill: var(--ink-2); text-anchor: middle; dominant-baseline: central; }
+.tv-node .tv-ord { font: 800 12px var(--mono); fill: var(--b-green); }
+.tv-node.visited circle { fill: var(--accent-soft); stroke: var(--accent); }
+.treeviz.dfs .tv-node.visited circle { fill: color-mix(in srgb, var(--b-green) 22%, var(--panel)); stroke: var(--b-green); }
+.tv-node.current circle { fill: var(--b-blue); stroke: var(--b-blue); }
+.treeviz.dfs .tv-node.current circle { fill: var(--b-green); stroke: var(--b-green); }
+.tv-node.current text:not(.tv-ord) { fill: #fff; }
+.bd-line { font-size: 16px; color: var(--muted); }
+.bd-line b, .bd-line code { font-family: var(--mono); color: var(--ink); font-size: 15px; }
+.bd-code { font-size: 12.5px; padding: 8px 12px; }
+.bd-use { font-size: 15px; color: var(--ink-2); margin-top: auto !important; }
+.bd-markers { display: none; }
+.slide .story-note { margin-top: 14px; padding: 10px 16px; border-left: 4px solid var(--b-green); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--b-green) 12%, var(--panel)); font-size: 17px; color: var(--ink-2); }
+.story-note b { color: var(--ink); }
+.treeviz { max-width: 250px; }
+.bd-panel { gap: 4px; padding: 12px 18px; }

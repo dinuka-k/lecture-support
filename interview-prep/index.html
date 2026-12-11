@@ -909,43 +909,53 @@
           <aside class="notes"><p>Also "binary search on the answer": when the question asks for the smallest value that works, such as minimum capacity or first bad version, search over the possible answers instead of the array.</p></aside>
         </section>
 
-        <section class="slide" data-part="DSA patterns" data-title="Pattern: BFS">
-          <div class="kicker"><b>05</b>DSA patterns · BFS</div>
-          <h2 class="head">BFS: explore <em>level by level</em> for the shortest path</h2>
-          <p class="problem">Fewest steps from <code>S</code> to <code>T</code> in a grid. Dark cells are walls.</p>
-          <div class="cols pat-cols">
-            <div class="stack">
-              <div class="gridviz" data-grid="S..#../.#.#.#/.#...#/...#.T"></div>
-              <ol class="vsteps">
-              <li class="vstep f" data-lvl="0">Start at S, distance 0</li>
-              <li class="vstep f" data-lvl="2">Everything 1 and 2 steps away</li>
-              <li class="vstep f" data-lvl="4">The wave spreads around the walls</li>
-              <li class="vstep f" data-lvl="6">Still spreading, nothing visited twice</li>
-              <li class="vstep f" data-lvl="8">T reached in 8 steps: the first time we see it is the shortest</li>
-              </ol>
-              <p class="cost">Each cell visited once: <b>O(rows × cols)</b></p>
-            </div>
-            <pre class="code java bfs-code"><span class="k">int</span> bfs(<span class="k">int</span>[][] g, <span class="k">int</span> sr, <span class="k">int</span> sc, <span class="k">int</span> tr, <span class="k">int</span> tc) {
-  <span class="k">int</span>[][] dist = <span class="k">new</span> <span class="k">int</span>[g.length][g[0].length];
-  <span class="k">for</span> (<span class="k">int</span>[] row : dist) Arrays.fill(row, -1);
-  Deque&lt;<span class="k">int</span>[]&gt; q = <span class="k">new</span> ArrayDeque&lt;&gt;();
-  q.add(<span class="k">new</span> <span class="k">int</span>[] { sr, sc }); dist[sr][sc] = 0;
-  <span class="k">int</span>[][] dirs = { {1,0}, {-1,0}, {0,1}, {0,-1} };
-  <span class="k">while</span> (!q.isEmpty()) {
-    <span class="k">int</span>[] c = q.poll();
-    <span class="k">if</span> (c[0] == tr &amp;&amp; c[1] == tc) <span class="k">return</span> dist[tr][tc];
-    <span class="k">for</span> (<span class="k">int</span>[] d : dirs) {
-      <span class="k">int</span> r = c[0] + d[0], k = c[1] + d[1];
-      <span class="k">if</span> (r &lt; 0 || k &lt; 0 || r &gt;= g.length || k &gt;= g[0].length
-          || g[r][k] == 1 || dist[r][k] != -1) <span class="k">continue</span>;
-      dist[r][k] = dist[c[0]][c[1]] + 1;
-      q.add(<span class="k">new</span> <span class="k">int</span>[] { r, k });
+        <section class="slide" data-part="DSA patterns" data-title="Pattern: BFS vs DFS">
+          <div class="kicker"><b>05</b>DSA patterns · BFS vs DFS</div>
+          <h2 class="head">BFS goes <em>wide</em>, DFS goes <em>deep</em></h2>
+          <div class="cols bd-cols">
+            <div class="bd-panel" data-order="ABCDEFG" data-states="[B, C]|[C, D, E]|[D, E, F, G]|[E, F, G]|[F, G]|[G]|[ ] done">
+              <div class="bd-title"><span class="tag accent">BFS</span> uses a <b>queue</b>: first in, first out</div>
+              <svg class="treeviz bfs" viewBox="0 0 300 166"><line x1="150" y1="22" x2="80" y2="82" class="tv-edge"/><line x1="150" y1="22" x2="220" y2="82" class="tv-edge"/><line x1="80" y1="82" x2="40" y2="142" class="tv-edge"/><line x1="80" y1="82" x2="120" y2="142" class="tv-edge"/><line x1="220" y1="82" x2="180" y2="142" class="tv-edge"/><line x1="220" y1="82" x2="260" y2="142" class="tv-edge"/><g class="tv-node" data-n="A"><circle cx="150" cy="22" r="19"/><text x="150" y="22">A</text><text class="tv-ord" x="170" y="6"></text></g><g class="tv-node" data-n="B"><circle cx="80" cy="82" r="19"/><text x="80" y="82">B</text><text class="tv-ord" x="100" y="66"></text></g><g class="tv-node" data-n="C"><circle cx="220" cy="82" r="19"/><text x="220" y="82">C</text><text class="tv-ord" x="240" y="66"></text></g><g class="tv-node" data-n="D"><circle cx="40" cy="142" r="19"/><text x="40" y="142">D</text><text class="tv-ord" x="60" y="126"></text></g><g class="tv-node" data-n="E"><circle cx="120" cy="142" r="19"/><text x="120" y="142">E</text><text class="tv-ord" x="140" y="126"></text></g><g class="tv-node" data-n="F"><circle cx="180" cy="142" r="19"/><text x="180" y="142">F</text><text class="tv-ord" x="200" y="126"></text></g><g class="tv-node" data-n="G"><circle cx="260" cy="142" r="19"/><text x="260" y="142">G</text><text class="tv-ord" x="280" y="126"></text></g></svg>
+              <p class="bd-line">Visit order: <b class="bd-order"></b></p>
+              <p class="bd-line">Queue: <code class="bd-state" data-empty="[A]">[A]</code></p>
+              <pre class="code java bd-code"><span class="k">void</span> bfs(Node root) {
+    Deque&lt;Node&gt; q = <span class="k">new</span> ArrayDeque&lt;&gt;();
+    q.add(root);
+    <span class="k">while</span> (!q.isEmpty()) {
+        Node n = q.poll();       <span class="c">// oldest first</span>
+        visit(n);
+        <span class="k">for</span> (Node c : n.children) q.add(c);
     }
-  }
-  <span class="k">return</span> -1;
 }</pre>
+              <p class="bd-use"><b>Use for:</b> shortest path, fewest steps, level by level</p>
+            </div>
+            <div class="bd-panel" data-order="ABDECFG" data-states="A|A → B|A → B → D|A → B → E|A → C|A → C → F|A → C → G">
+              <div class="bd-title"><span class="tag violet">DFS</span> uses <b>recursion</b> (the call stack)</div>
+              <svg class="treeviz dfs" viewBox="0 0 300 166"><line x1="150" y1="22" x2="80" y2="82" class="tv-edge"/><line x1="150" y1="22" x2="220" y2="82" class="tv-edge"/><line x1="80" y1="82" x2="40" y2="142" class="tv-edge"/><line x1="80" y1="82" x2="120" y2="142" class="tv-edge"/><line x1="220" y1="82" x2="180" y2="142" class="tv-edge"/><line x1="220" y1="82" x2="260" y2="142" class="tv-edge"/><g class="tv-node" data-n="A"><circle cx="150" cy="22" r="19"/><text x="150" y="22">A</text><text class="tv-ord" x="170" y="6"></text></g><g class="tv-node" data-n="B"><circle cx="80" cy="82" r="19"/><text x="80" y="82">B</text><text class="tv-ord" x="100" y="66"></text></g><g class="tv-node" data-n="C"><circle cx="220" cy="82" r="19"/><text x="220" y="82">C</text><text class="tv-ord" x="240" y="66"></text></g><g class="tv-node" data-n="D"><circle cx="40" cy="142" r="19"/><text x="40" y="142">D</text><text class="tv-ord" x="60" y="126"></text></g><g class="tv-node" data-n="E"><circle cx="120" cy="142" r="19"/><text x="120" y="142">E</text><text class="tv-ord" x="140" y="126"></text></g><g class="tv-node" data-n="F"><circle cx="180" cy="142" r="19"/><text x="180" y="142">F</text><text class="tv-ord" x="200" y="126"></text></g><g class="tv-node" data-n="G"><circle cx="260" cy="142" r="19"/><text x="260" y="142">G</text><text class="tv-ord" x="280" y="126"></text></g></svg>
+              <p class="bd-line">Visit order: <b class="bd-order"></b></p>
+              <p class="bd-line">Call stack: <code class="bd-state" data-empty="empty">empty</code></p>
+              <pre class="code java bd-code"><span class="k">void</span> dfs(Node n) {
+    <span class="k">if</span> (n == <span class="k">null</span>) <span class="k">return</span>;
+    visit(n);
+    <span class="k">for</span> (Node c : n.children)
+        dfs(c);                  <span class="c">// go deep first</span>
+}</pre>
+              <p class="bd-use"><b>Use for:</b> explore everything, all paths, connected regions, backtracking</p>
+            </div>
           </div>
-          <aside class="notes"><p>A queue gives level-by-level order, so the first time BFS reaches T is the shortest path. Same template: rotting oranges, word ladder, minimum knight moves. Swap the queue for recursion and you get DFS.</p></aside>
+          <div class="bd-markers">
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+            <span class="vstep f"></span>
+          </div>
+          <aside class="notes">
+            <p>Each click visits one more node in both. BFS finishes a whole level before going down, because the queue hands back the oldest node first. DFS follows one branch to the bottom, then backs up: the recursion's call stack remembers the way back.</p>
+            <p>DFS can also be written with an explicit stack instead of recursion; for very deep inputs that avoids a stack overflow. BFS on a grid is the same code with the four neighbours as the children.</p>
+          </aside>
         </section>
 
         <section class="slide" data-part="DSA patterns" data-title="Name that pattern">
@@ -956,9 +966,10 @@
             <div class="qz"><span class="qz-n">2</span><p>A <mark>sorted</mark> array: find <mark>two numbers</mark> that add up to a target.</p><div class="qz-r f"><span class="qz-a">Two pointers</span><span class="qz-why">Sorted plus a pair: start at both ends, and the sum tells you which side to move.</span></div></div>
             <div class="qz"><span class="qz-n">3</span><p>Check that every <mark>bracket</mark> in <code>{[()]}</code> closes in the <mark>right order</mark>.</p><div class="qz-r f"><span class="qz-a">Stack</span><span class="qz-why">The last bracket opened must close first: last in, first out.</span></div></div>
             <div class="qz"><span class="qz-n">4</span><p><mark>Minimum number of moves</mark> for a knight to reach a square.</p><div class="qz-r f"><span class="qz-a">BFS</span><span class="qz-why">"Minimum moves" is a shortest path in steps: explore level by level.</span></div></div>
-            <div class="qz"><span class="qz-n">5</span><p>Builds 1 to n: find the <mark>first one</mark> that broke the tests.</p><div class="qz-r f"><span class="qz-a">Binary search</span><span class="qz-why">Builds are in order and pass, pass, fail, fail: halve the range to find the first fail.</span></div></div>
+            <div class="qz"><span class="qz-n">5</span><p>Check whether 42 is in a <mark>sorted</mark> list of a <mark>million</mark> numbers.</p><div class="qz-r f"><span class="qz-a">Binary search</span><span class="qz-why">Sorted and huge: compare with the middle, throw away half each time. About 20 checks.</span></div></div>
             <div class="qz"><span class="qz-n">6</span><p>Find any number that <mark>appears twice</mark> in a list.</p><div class="qz-r f"><span class="qz-a">Hash map</span><span class="qz-why">"Appears twice" means "have I seen it before?": a set answers that in O(1).</span></div></div>
           </div>
+          <p class="story-note f"><b>In a real interview, the question comes as a story:</b> a delivery app, a game, a bank. Your job is to pull out the facts (sorted? contiguous? fewest steps? seen before?) and map them to a pattern.</p>
           <aside class="notes"><p>Read each problem, give the room five seconds to call out the pattern, then click to reveal. The reveal highlights the words that gave it away and says why.</p></aside>
         </section>
 

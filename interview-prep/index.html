@@ -1250,9 +1250,9 @@
             <div class="box rx-ask f">
               <h3>Ask first</h3>
               <ul class="ticks tight small">
-                <li>Can the old system keep running during the move?</li>
-                <li>Are users allowed to change data meanwhile?</li>
-                <li>How do we prove nothing was lost?</li>
+                <li>Can we take downtime, or must users keep using the app during the move?</li>
+                <li>If we run the script again, will it create duplicate users?</li>
+                <li>Do we know which users were already moved when it crashed?</li>
               </ul>
             </div>
             <div class="rx-main">
@@ -1277,9 +1277,9 @@
             <div class="box rx-ask f">
               <h3>Ask first</h3>
               <ul class="ticks tight small">
-                <li>Is the second click from the same browser, or a retry by the app?</li>
-                <li>Who talks to the bank: us or a payment provider?</li>
-                <li>What should the user see on the second click?</li>
+                <li>Only on double clicks, or also when the app retries after a timeout?</li>
+                <li>Does our payment provider support idempotency keys?</li>
+                <li>Can two requests for the same order reach the server at once?</li>
               </ul>
             </div>
             <div class="rx-main">

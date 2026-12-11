@@ -1,4 +1,4 @@
-/* Interview prep deck: slide and build navigation, outline, speaker notes, scaling. */
+/* Interview prep deck: slide and build navigation, outline, marker, scaling. */
 (function () {
   'use strict';
 
@@ -19,7 +19,6 @@
   document.getElementById('footYear').textContent = String(new Date().getFullYear());
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
-  const btnNotes = document.getElementById('btnNotes');
   const btnOutline = document.getElementById('btnOutline');
 
   const UI_KEY = 'interview-prep.ui';
@@ -153,10 +152,8 @@
     btnPrev.disabled = cur === 0 && step === 0;
     btnNext.disabled = cur === slides.length - 1 && step === total;
 
-    const notes = slides[cur].querySelector('.notes');
-    notesPanel.innerHTML = '<h4>Speaker notes · ' + (cur + 1) + '</h4>' + (notes ? notes.innerHTML : '<p>No notes for this slide.</p>');
-    notesPanel.hidden = !ui.notes;
-    btnNotes.classList.toggle('on', ui.notes);
+    // Speaker notes are switched off for this deck; the notes stay in the source only.
+    notesPanel.hidden = true;
 
     outline.hidden = !ui.outline;
     btnOutline.classList.toggle('on', ui.outline);
@@ -189,7 +186,6 @@
 
   btnNext.addEventListener('click', next);
   btnPrev.addEventListener('click', prev);
-  btnNotes.addEventListener('click', () => { ui.notes = !ui.notes; saveUi(); render(); });
   btnOutline.addEventListener('click', () => { ui.outline = !ui.outline; saveUi(); render(); });
 
   /* ---------- Outline ---------- */
@@ -303,7 +299,6 @@
       case 'ArrowUp': go(cur - 1, true); break;
       case 'Home': go(0); break;
       case 'End': go(slides.length - 1, true); break;
-      case 'n': case 'N': btnNotes.click(); break;
       case 'p': case 'P': setPen(!penOn); break;
       case 'z': case 'Z': undoInk(); break;
       case 'c': case 'C': clearInk(); break;

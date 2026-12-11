@@ -413,6 +413,47 @@
         </section>
 
         <!-- 12 · I don't know -->
+        <section class="slide" data-part="Answering" data-title="Answer with confidence, not for approval">
+          <div class="kicker"><b>03</b>Answering well</div>
+          <h2 class="head">Answer with <em>confidence</em>, not for our approval</h2>
+          <div class="scenes">
+            <div class="scene a lose f">
+              <span class="tag bad scene-tag">Candidate A · asks for approval</span>
+              <div class="bub q pop f">How would you check whether a list has any duplicates?</div>
+              <div class="bub ans weak pop f">Maybe... a hash set? Is that right? Is that what you are looking for?</div>
+              <div class="bub think pop f">They don't trust their own answer.</div>
+              <svg class="room cand-a" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+            <div class="scene b nod f">
+              <span class="tag good scene-tag">Candidate B · confident</span>
+              <div class="bub q pop f">How would you check whether a list has any duplicates?</div>
+              <div class="bub ans strong pop f"><b>I would use a hash set.</b> One pass, and if a number is already in the set, it is a duplicate. That is O(n).</div>
+              <div class="bub think happy pop f">Clear and sure. Now I can ask a follow-up.</div>
+              <svg class="room cand-b" viewBox="0 0 540 150" aria-hidden="true">
+                <line class="rm-floor" x1="8" y1="146" x2="532" y2="146"/>
+                <g class="rm-person p1"><circle class="rm-skin s1" cx="78" cy="44" r="18"/><path class="rm-hair" d="M60 42c0-14 9-21 18-21s18 7 18 19c-6-6-14-8-22-7-6 1-10 4-14 9z"/><circle class="rm-eye" cx="86" cy="45" r="2"/><rect class="rm-body b1" x="52" y="64" width="52" height="46" rx="18"/></g>
+                <g class="rm-person p2"><circle class="rm-skin s2" cx="168" cy="46" r="18"/><path class="rm-hair h2" d="M150 46c-2-16 8-25 19-25 10 0 18 8 17 22-4-8-12-12-20-12-7 0-12 6-16 15z"/><circle class="rm-eye" cx="176" cy="47" r="2"/><rect class="rm-body b2" x="142" y="66" width="52" height="44" rx="18"/></g>
+                <rect class="rm-desk" x="30" y="100" width="200" height="12" rx="4"/>
+                <path class="rm-leg" d="M44 112v34M216 112v34"/>
+                <rect class="rm-laptop" x="112" y="84" width="34" height="16" rx="2"/>
+                <g class="rm-person cand"><rect class="rm-chair" x="452" y="62" width="10" height="62" rx="4"/><rect class="rm-chair" x="402" y="112" width="60" height="9" rx="4"/><path class="rm-leg" d="M410 121v25M452 121v25"/><circle class="rm-skin s3" cx="424" cy="44" r="19"/><path class="rm-hair" d="M405 44c-1-15 9-23 19-23 11 0 20 8 19 22-6-7-13-9-21-9-8 0-13 4-17 10z"/><circle class="rm-eye" cx="415" cy="45" r="2"/><rect class="rm-body bc" x="397" y="65" width="54" height="52" rx="18"/></g>
+              </svg>
+            </div>
+          </div>
+          <aside class="notes">
+            <p>Confident is not arrogant, and it is not pretending to know. If you are unsure, say it once and clearly: "I am not fully sure, but my reasoning is...", then commit to your answer.</p>
+            <p>Avoid ending every sentence like a question, adding "right?" after each point, or waiting for a nod before you continue. We will tell you if we want something different.</p>
+          </aside>
+        </section>
+
         <section class="slide" data-part="Answering" data-title="Say I don't know, then add what you do know">
           <div class="kicker"><b>03</b>Answering well</div>
           <h2 class="head">Do not bluff. Say no, then add what you <em>do</em> know</h2>
@@ -1022,6 +1063,39 @@
             <p>Each click visits one more node in both. BFS finishes a whole level before going down, because the queue hands back the oldest node first. DFS follows one branch to the bottom, then backs up: the recursion's call stack remembers the way back.</p>
             <p>DFS can also be written with an explicit stack instead of recursion; for very deep inputs that avoids a stack overflow. BFS on a grid is the same code with the four neighbours as the children.</p>
           </aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="After the code: say the complexity">
+          <div class="kicker"><b>05</b>DSA patterns</div>
+          <h2 class="head">After your code, <em>say the time and space complexity</em></h2>
+          <div class="cols cx-cols">
+            <div class="stack">
+              <div class="box accent f">
+                <h3>Say it answer first</h3>
+                <p class="cx-say">"This is <b>O(n) time</b> and <b>O(n) space</b>, because I go through the list once and keep each value in a set."</p>
+              </div>
+              <div class="box f">
+                <h3>Expect the follow-up</h3>
+                <div class="cx-qa"><span class="tag">We ask</span><p>"Is this optimal?"</p></div>
+                <div class="cx-qa"><span class="tag good">You say</span><p>"I think so: every number must be seen at least once, so O(n) time is the best possible."</p></div>
+                <div class="cx-qa"><span class="tag">We ask</span><p>"Can you use less memory?"</p></div>
+                <div class="cx-qa"><span class="tag good">You say</span><p>"Yes, sort first: O(1) extra space, but O(n log n) time."</p></div>
+              </div>
+            </div>
+            <div class="box f">
+              <h3>Work it out quickly</h3>
+              <div class="cx-rules">
+              <div class="cx-rule"><span>One loop over the input</span><b>O(n)</b></div>
+              <div class="cx-rule"><span>A loop inside a loop</span><b>O(n²)</b></div>
+              <div class="cx-rule"><span>Sorting</span><b>O(n log n)</b></div>
+              <div class="cx-rule"><span>Halving each step</span><b>O(log n)</b></div>
+              <div class="cx-rule"><span>Hash map get / put</span><b>O(1)</b></div>
+              <div class="cx-rule"><span>Visit each node once</span><b>O(n)</b></div>
+              </div>
+              <p class="small" style="margin-top:12px"><b>Space</b> = the extra memory you create: new arrays, maps, sets, and the depth of recursion.</p>
+            </div>
+          </div>
+          <aside class="notes"><p>Whether the solution is the best one or not, we ask these questions to check that you really understand it. A candidate who wrote correct code but cannot say its complexity raises a doubt; one who can explain it and its trade-off does not.</p></aside>
         </section>
 
         <section class="slide" data-part="DSA patterns" data-title="Name that pattern">

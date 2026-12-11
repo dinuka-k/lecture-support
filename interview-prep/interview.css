@@ -1057,3 +1057,11 @@ body { height: 100%; overflow: hidden; }
 .rx-moves li { font-size: 18px; }
 .slide .rx-trade { margin-top: auto; padding: 10px 16px; border-left: 4px solid var(--b-green); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--b-green) 12%, var(--panel)); font-size: 17px; color: var(--ink-2); }
 .rx-trade b { color: var(--ink); }
+
+/* ---------- Marker ---------- */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; touch-action: none; }
+.ink.active { pointer-events: auto; cursor: crosshair; }
+.pen-tools { display: flex; align-items: center; gap: 6px; padding: 0 6px; border-right: 1px solid var(--line); margin-right: 2px; }
+.pen-color { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 2px solid var(--panel); background: var(--c); box-shadow: 0 0 0 1px var(--line-strong); cursor: pointer; }
+.pen-color.hl { border-radius: 5px; opacity: 0.75; }
+.pen-color.on { box-shadow: 0 0 0 2px var(--ink); }

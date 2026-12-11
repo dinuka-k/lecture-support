@@ -138,6 +138,7 @@
       if (i !== cur) builds[i].forEach((el) => el.classList.toggle('shown', i < cur));
     });
     vizSlides.forEach(updateViz);
+    if (typeof redrawInk === 'function') redrawInk();
 
     const total = builds[cur].length;
     const part = slides[cur].dataset.part || '';
@@ -222,6 +223,71 @@
   document.getElementById('btnHelpClose').addEventListener('click', closeHelp);
   help.addEventListener('click', (e) => { if (e.target === help) closeHelp(); });
 
+
+  /* ---------- Marker: draw on the current slide ---------- */
+  const ink = document.getElementById('ink');
+  const ctx = ink.getContext('2d');
+  const btnPen = document.getElementById('btnPen');
+  const penTools = document.getElementById('penTools');
+  const drawings = new Map();  // slide index -> list of strokes
+  let penOn = false;
+  let pen = { color: '#ff0000', hl: false };
+  let stroke = null;
+
+  function strokesFor(i) { if (!drawings.has(i)) drawings.set(i, []); return drawings.get(i); }
+  function paint(s) {
+    if (!s.pts.length) return;
+    ctx.save();
+    ctx.scale(2, 2);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.hl ? 22 : 4;
+    ctx.globalAlpha = s.hl ? 0.35 : 1;
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0][0], s.pts[0][1]);
+    if (s.pts.length === 1) ctx.lineTo(s.pts[0][0] + 0.1, s.pts[0][1]);
+    s.pts.forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.stroke();
+    ctx.restore();
+  }
+  function redrawInk() {
+    ctx.clearRect(0, 0, ink.width, ink.height);
+    (drawings.get(cur) || []).forEach(paint);
+  }
+  function inkPoint(e) {
+    const r = ink.getBoundingClientRect();
+    return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height];
+  }
+  function setPen(on) {
+    penOn = on;
+    ink.classList.toggle('active', on);
+    penTools.hidden = !on;
+    btnPen.classList.toggle('on', on);
+  }
+  btnPen.addEventListener('click', () => setPen(!penOn));
+  penTools.querySelectorAll('.pen-color').forEach((b) => b.addEventListener('click', () => {
+    penTools.querySelectorAll('.pen-color').forEach((x) => x.classList.toggle('on', x === b));
+    pen = { color: b.dataset.c, hl: !!b.dataset.hl };
+  }));
+  function undoInk() { strokesFor(cur).pop(); redrawInk(); }
+  function clearInk() { drawings.set(cur, []); redrawInk(); }
+  document.getElementById('btnUndo').addEventListener('click', undoInk);
+  document.getElementById('btnClear').addEventListener('click', clearInk);
+  ink.addEventListener('pointerdown', (e) => {
+    if (!penOn) return;
+    ink.setPointerCapture(e.pointerId);
+    stroke = { color: pen.color, hl: pen.hl, pts: [inkPoint(e)] };
+    strokesFor(cur).push(stroke);
+    redrawInk();
+  });
+  ink.addEventListener('pointermove', (e) => {
+    if (!stroke) return;
+    stroke.pts.push(inkPoint(e));
+    redrawInk();
+  });
+  ['pointerup', 'pointercancel'].forEach((t) => ink.addEventListener(t, () => { stroke = null; }));
+
   /* ---------- Keyboard, swipe ---------- */
 
   document.addEventListener('keydown', (e) => {
@@ -238,6 +304,10 @@
       case 'Home': go(0); break;
       case 'End': go(slides.length - 1, true); break;
       case 'n': case 'N': btnNotes.click(); break;
+      case 'p': case 'P': setPen(!penOn); break;
+      case 'z': case 'Z': undoInk(); break;
+      case 'c': case 'C': clearInk(); break;
+      case 'Escape': if (penOn) setPen(false); else return; break;
       case 'o': case 'O': btnOutline.click(); break;
       case 't': case 'T': document.getElementById('btnTheme').click(); break;
       case 'f': case 'F': document.getElementById('btnFull').click(); break;
@@ -248,7 +318,7 @@
   });
 
   let touchX = null;
-  stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchstart', (e) => { touchX = penOn ? null : e.touches[0].clientX; }, { passive: true });
   stage.addEventListener('touchend', (e) => {
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;

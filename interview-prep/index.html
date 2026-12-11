@@ -615,33 +615,68 @@
         </section>
 
         <!-- 16 · Think out loud -->
-        <section class="slide" data-part="Problem solving" data-title="Think out loud">
-          <div class="kicker"><b>04</b>Problem solving</div>
-          <h2 class="head">Think out loud: narrate your <em>intent</em>, not your keystrokes</h2>
-          <div class="cols wide-right">
-            <div class="stack">
-              <div class="box bad f">
-                <h3>Stuck in silence</h3>
-                <p class="small">Minutes of quiet with no progress. We cannot help, cannot give credit, and start to worry.</p>
-              </div>
-              <div class="box good f">
-                <h3>Stuck out loud</h3>
-                <p class="small">We can see your reasoning and nudge you with a hint. Hints are part of the process. In design questions, talk through it from the start.</p>
-              </div>
-            </div>
-            <div class="box accent f">
-              <h3>Phrases to borrow</h3>
-              <ul class="ticks tight small">
-                <li>"Let me make sure I understand the problem..."</li>
-                <li>"A simple way is X. It is O(n²) because..."</li>
-                <li>"The repeated work is here, so a hash map could remove it."</li>
-                <li>"I am choosing between A and B. I lean to A because..."</li>
-                <li>"I am stuck on this part. Let me try a smaller example."</li>
-                <li>"Let me trace this with the example before I say it works."</li>
-              </ul>
-            </div>
+        <section class="slide" data-part="Problem solving" data-title="Thinking out loud: what and why">
+          <div class="kicker"><b>04</b>Problem solving · thinking out loud</div>
+          <h2 class="head">Thinking out loud: let us hear your <em>decisions</em>, not your keystrokes</h2>
+          <p class="lead f" style="text-wrap:wrap;margin-bottom:28px">Say what you understood, what you are considering, why you choose an approach, and where you are stuck. Not "now I type i equals zero".</p>
+          <div class="cols c3 stretch roomy">
+            <div class="box accent f"><h3>We see how you think</h3><p class="small">A silent candidate is a black box. We are hiring someone to solve problems with a team, and reasoning is what we score.</p></div>
+            <div class="box good f"><h3>We can help you</h3><p class="small">"I am stuck on avoiding the sort" lets us give a small hint. Three minutes of silence does not.</p></div>
+            <div class="box f"><h3>You earn partial credit</h3><p class="small">"Brute force is O(n²), a hash map gets O(n)" counts, even if the code is not finished.</p></div>
           </div>
-          <aside class="notes"><p>When you get a hint: acknowledge it ("Ah, so sorting first would help because...") and build on it. Using a hint well is a good signal.</p></aside>
+          <aside class="notes"><p>From the panel's side: we cannot give marks for thoughts we never hear. A wrong answer with visible reasoning tells us far more than a silent one.</p></aside>
+        </section>
+
+        <section class="slide" data-part="Problem solving" data-title="Thinking out loud: when and how much">
+          <div class="kicker"><b>04</b>Problem solving · thinking out loud</div>
+          <h2 class="head">How much to talk depends on the <em>moment</em></h2>
+          <table class="talk-table">
+            <thead><tr><th>Situation</th><th>How much to talk</th><th>What to do</th></tr></thead>
+            <tbody>
+              <tr class="f"><td><b>A simple coding question you know</b></td><td><span class="talk" style="--lvl:1"><i></i><i></i><i></i><i></i><i></i></span> Short</td><td>Say the plan in a sentence, code quietly, then explain and test.</td></tr>
+              <tr class="f"><td><b>Choosing between approaches</b></td><td><span class="talk" style="--lvl:3"><i></i><i></i><i></i><i></i><i></i></span> Say both</td><td>Name the options and why you pick one: that is judgement.</td></tr>
+              <tr class="f"><td><b>Testing your solution</b></td><td><span class="talk" style="--lvl:3"><i></i><i></i><i></i><i></i><i></i></span> Walk it</td><td>Trace an example aloud. You often catch your own bug.</td></tr>
+              <tr class="f"><td><b>System design, open-ended questions</b></td><td><span class="talk" style="--lvl:4"><i></i><i></i><i></i><i></i><i></i></span> From the start</td><td>No single answer: the questions and trade-offs are the answer.</td></tr>
+              <tr class="f"><td><b>When you are stuck</b></td><td><span class="talk" style="--lvl:5"><i></i><i></i><i></i><i></i><i></i></span> Most important</td><td>Say where you are stuck and what you are trying. Never go silent.</td></tr>
+            </tbody>
+          </table>
+          <aside class="notes"><p>Working quietly on a simple question you know is fine: our follow-up questions will show how you got there. The moments that matter most are being stuck and open-ended design questions.</p></aside>
+        </section>
+
+        <section class="slide" data-part="Problem solving" data-title="Thinking out loud: what it sounds like">
+          <div class="kicker"><b>04</b>Problem solving · thinking out loud</div>
+          <h2 class="head">What good thinking out loud <em>sounds like</em></h2>
+          <div class="script talk-script">
+            <div class="step f"><span class="tag accent">Clarify</span><q>Before I start: can the list be empty? Are there duplicates?</q></div>
+            <div class="step f"><span class="tag ">Plan</span><q>The simple way is to check every pair. That is O(n²).</q></div>
+            <div class="step f"><span class="tag violet">Improve</span><q>The repeated work is searching again and again. A hash set makes each check O(1).</q></div>
+            <div class="step f"><span class="tag violet">Decide</span><q>Sorting is simpler but O(n log n); the set is O(n) but uses memory. I will use the set.</q></div>
+            <div class="step f"><span class="tag bad">Stuck</span><q>I am stuck on not counting the same chain twice. Let me try a small example.</q></div>
+            <div class="step f"><span class="tag good">Hint</span><q>Ah, so I only start where x − 1 is missing. That works because...</q></div>
+            <div class="step f"><span class="tag good">Test</span><q>Let me trace [1, 2, 3]... and an empty list gives 0.</q></div>
+          </div>
+          <p class="small mt-auto f">One sentence at each step is enough. Still answer first: say the conclusion, then the reason.</p>
+          <aside class="notes"><p>These are the same steps as the problem-solving framework, with the sentence a candidate would actually say. Taking a hint well, as in the "Hint" line, is a positive signal.</p></aside>
+        </section>
+
+        <section class="slide" data-part="Problem solving" data-title="Thinking out loud: mistakes and practice">
+          <div class="kicker"><b>04</b>Problem solving · thinking out loud</div>
+          <h2 class="head">Common mistakes, and how to <em>practise</em> thinking out loud</h2>
+          <div class="cols">
+            <div class="box bad f"><h3>Avoid</h3><ul class="ticks tight small">
+              <li><b>Silence:</b> minutes of quiet, then "I don't know"</li>
+              <li><b>Narrating keystrokes:</b> "now I type for, i equals zero..."</li>
+              <li><b>Rambling:</b> talking non-stop with no direction</li>
+              <li><b>Faking confidence:</b> sounding sure while guessing</li>
+              <li><b>Ignoring hints:</b> carrying on after a nudge</li></ul></div>
+            <div class="box good f"><h3>Practise</h3><ul class="ticks tight small">
+              <li><b>Solve aloud alone:</b> record yourself, listen back: could a stranger follow?</li>
+              <li><b>Pair up:</b> one solves aloud, the other gives hints only when asked</li>
+              <li><b>Borrow phrases</b> from the previous page until they feel natural</li>
+              <li><b>Two-minute rule:</b> stuck that long? Say what you know and what you tried</li></ul></div>
+          </div>
+          <p class="mt-auto f" style="font-size:24px;font-weight:750;color:var(--accent)">We cannot give marks for thoughts we never hear.</p>
+          <aside class="notes"><p>"I think, but I am not certain" is better than a confident guess. Honesty again.</p></aside>
         </section>
 
         <!-- 17 · Example 1: Two Sum -->

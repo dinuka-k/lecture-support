@@ -1066,3 +1066,21 @@ body { height: 100%; overflow: hidden; }
 .pen-color.hl { border-radius: 5px; opacity: 0.75; }
 .pen-color.on { box-shadow: 0 0 0 2px var(--ink); }
 .slide .research-tip { margin: -2px 0 12px; color: var(--accent); font-weight: 650; }
+
+/* ---------- Thinking out loud pages ---------- */
+.talk-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 18px; }
+.talk-table th { padding: 8px 14px; text-align: left; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--line); }
+.talk-table td { padding: 13px 14px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: middle; }
+.talk-table td:first-child b { color: var(--ink); }
+.talk-table td:nth-child(2) { white-space: nowrap; font-weight: 700; color: var(--ink); }
+.talk-table tr:last-child td { border-bottom: 0; background: color-mix(in srgb, var(--b-green) 10%, transparent); }
+.talk { display: inline-flex; gap: 3px; vertical-align: middle; margin-right: 8px; }
+.talk i { width: 9px; height: 18px; border-radius: 3px; background: var(--line); }
+.talk[style*="--lvl:1"] i:nth-child(-n+1), .talk[style*="--lvl:3"] i:nth-child(-n+3),
+.talk[style*="--lvl:4"] i:nth-child(-n+4), .talk[style*="--lvl:5"] i:nth-child(-n+5) { background: var(--b-blue); }
+.talk[style*="--lvl:5"] i { background: var(--b-green); }
+.talk-script { font-size: 20px; gap: 12px; }
+.talk-script .step { grid-template-columns: 120px 1fr; }
+.talk-script { font-size: 23px; gap: 18px; margin-top: 6px; }
+.talk-script .step { grid-template-columns: 136px 1fr; }
+.talk-script .step .tag { font-size: 13px; padding: 4px 10px; }

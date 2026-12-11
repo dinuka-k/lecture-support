@@ -756,32 +756,6 @@
           <aside class="notes"><p>The highlight step: for entry-level roles, hash maps, two pointers (including fast and slow pointers on a linked list), sliding window, binary search, stacks and basic tree or graph traversal (BFS, DFS) cover most questions. Sorting comes next. Heaps, backtracking and dynamic programming do appear, but less often at this level.</p><p>Our three worked examples used three of these: hash map, heap with intervals, queue as a sliding window.</p></aside>
         </section>
 
-        <!-- 21 · Constraints and practice -->
-        <section class="slide" data-part="DSA patterns" data-title="Constraints hint at the algorithm">
-          <div class="kicker"><b>05</b>DSA patterns</div>
-          <h2 class="head">Read the input size: it tells you how fast your solution must be</h2>
-          <div class="cols wide-left">
-            <div class="ladder">
-              <div class="rung f"><span class="n">n ≤ 20</span><span class="o">O(2ⁿ)</span><span class="h">Try every option: backtracking</span></div>
-              <div class="rung f"><span class="n">n ≤ 500</span><span class="o">O(n³)</span><span class="h">Triple loops are fine</span></div>
-              <div class="rung f"><span class="n">n ≤ 5,000</span><span class="o">O(n²)</span><span class="h">Check every pair</span></div>
-              <div class="rung f"><span class="n">n ≤ 10⁶</span><span class="o">O(n log n)</span><span class="h">Sort, heap, binary search</span></div>
-              <div class="rung f"><span class="n">larger</span><span class="o">O(n) · O(log n)</span><span class="h">One pass, or math</span></div>
-            </div>
-            <div class="box accent f">
-              <h3>Practise with understanding</h3>
-              <ul class="ticks tight small">
-                <li>Group problems <b>by pattern</b>, one pattern at a time</li>
-                <li>Solve, then <b>explain it aloud</b> as if to an interviewer</li>
-                <li>Write down the <b>signal</b> that pointed to the pattern</li>
-                <li><b>Re-solve a week later</b> without looking</li>
-                <li>60 to 80 well-understood problems beat 500 rushed ones</li>
-              </ul>
-            </div>
-          </div>
-          <aside class="notes"><p>Rule of thumb: about 10⁸ simple operations per second. Also share the "stuck" checklist: smaller example, sort the input, try a hash map, work backwards, solve a simpler version.</p></aside>
-        </section>
-
         <!-- 22 · System design is trade-offs -->
         <section class="slide" data-part="DSA patterns" data-title="Crack a DSA question in six moves">
           <div class="kicker"><b>05</b>DSA patterns</div>

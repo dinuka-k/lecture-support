@@ -1046,3 +1046,14 @@ body { height: 100%; overflow: hidden; }
 .story-note b { color: var(--ink); }
 .treeviz { max-width: 250px; }
 .bd-panel { gap: 4px; padding: 12px 18px; }
+
+/* ---------- Real system design examples ---------- */
+.rx-cols { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+.rx-ask h3 { font-size: 19px; }
+.rx-main { display: flex; flex-direction: column; gap: 14px; }
+.rx-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rx-flow span { padding: 6px 12px; border-radius: 10px; border: 1.5px solid var(--b-blue); background: var(--accent-soft); font-size: 15px; font-weight: 700; color: var(--ink); }
+.rx-flow i { font-style: normal; color: var(--muted); font-weight: 700; }
+.rx-moves li { font-size: 18px; }
+.slide .rx-trade { margin-top: auto; padding: 10px 16px; border-left: 4px solid var(--b-green); border-radius: 0 10px 10px 0; background: color-mix(in srgb, var(--b-green) 12%, var(--panel)); font-size: 17px; color: var(--ink-2); }
+.rx-trade b { color: var(--ink); }

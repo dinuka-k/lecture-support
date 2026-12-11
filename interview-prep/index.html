@@ -1086,42 +1086,86 @@
           <aside class="notes"><p>Same rule as coding: clarify first. The answers turn an impossible question into a specific one.</p></aside>
         </section>
 
-        <!-- 24 · URL shortener -->
-        <section class="slide" data-part="System design" data-title="Walkthrough: a URL shortener">
-          <div class="kicker"><b>06</b>System design · walkthrough</div>
-          <h2 class="head" style="font-size:33px;margin-bottom:16px">A URL shortener in five moves, trade-offs named out loud</h2>
-          <div class="cols wide-right" style="align-items:center">
-            <ol class="moves">
-              <li class="f"><span><b>Requirements:</b> shorten a link, redirect fast, count clicks</span></li>
-              <li class="f"><span><b>Scale:</b> ~100 reads per write, so optimise reads</span></li>
-              <li class="f"><span><b>API &amp; data:</b> POST /links, GET /{code} · table code → url</span></li>
-              <li class="f"><span><b>Boxes:</b> load balancer, app servers, cache, database</span></li>
-              <li class="f"><span><b>Trade-offs:</b> click counts go through a queue, so stats lag a little but redirects stay fast</span></li>
-            </ol>
-            <svg class="diagram f" viewBox="0 0 560 300" role="img" aria-label="Client to load balancer to app servers, which read from a cache and database, and send click events to a queue and a stats worker">
-              <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
-                <marker id="arrowV" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker>
-              </defs>
-              <rect class="dg-box" x="10" y="122" width="86" height="56" rx="10"/><text class="dg-text" x="53" y="150">Client</text>
-              <rect class="dg-box" x="130" y="122" width="96" height="56" rx="10"/><text class="dg-text" x="178" y="143">Load</text><text class="dg-text" x="178" y="161">balancer</text>
-              <rect class="dg-box hl" x="262" y="122" width="96" height="56" rx="10"/><text class="dg-text" x="310" y="143">App</text><text class="dg-text" x="310" y="161">servers</text>
-              <rect class="dg-box" x="420" y="20" width="126" height="56" rx="10"/><text class="dg-text" x="483" y="41">Cache</text><text class="dg-sub" x="483" y="59">hot codes</text>
-              <rect class="dg-box" x="420" y="122" width="126" height="56" rx="10"/><text class="dg-text" x="483" y="143">Database</text><text class="dg-sub" x="483" y="161">code → url</text>
-              <rect class="dg-box q" x="262" y="232" width="96" height="52" rx="10"/><text class="dg-text" x="310" y="258">Queue</text>
-              <rect class="dg-box q" x="420" y="232" width="126" height="52" rx="10"/><text class="dg-text" x="483" y="250">Stats worker</text><text class="dg-sub" x="483" y="268">click counts</text>
-              <path class="dg-edge" d="M96 150 H128"/>
-              <path class="dg-edge" d="M226 150 H260"/>
-              <path class="dg-edge" d="M358 140 C390 140 390 48 418 48"/>
-              <path class="dg-edge" d="M358 150 H418"/>
-              <path class="dg-edge async" d="M310 178 V230"/>
-              <path class="dg-edge async" d="M358 258 H418"/>
-              <text class="dg-label" x="372" y="80" style="text-anchor:end">cache first</text>
-              <text class="dg-label" x="389" y="142">miss</text>
-              <text class="dg-label" x="346" y="210">async</text>
-            </svg>
+        <!-- Real system design examples -->
+        <section class="slide" data-part="System design" data-title="Real example: a slow report">
+          <div class="kicker"><b>06</b>System design · real example 1</div>
+          <h2 class="head" style="font-size:33px;margin-bottom:14px">A report that takes 20 minutes: <em>do not make the user wait</em></h2>
+          <p class="problem"><b>Asked in interviews:</b> "Our monthly sales report takes 20 minutes and the page times out. How would you fix it?"</p>
+          <div class="rx-cols">
+            <div class="box rx-ask f">
+              <h3>Ask first</h3>
+              <ul class="ticks tight small">
+                <li>How often is it run, and by how many people?</li>
+                <li>Must it be live, or is last night's data fine?</li>
+                <li>How big is the data: thousands or millions of rows?</li>
+              </ul>
+            </div>
+            <div class="rx-main">
+              <div class="rx-flow f"><span>Click</span> <i>→</i> <span>Job queue</span> <i>→</i> <span>Worker</span> <i>→</i> <span>File storage</span> <i>→</i> <span>Download link</span></div>
+              <ol class="moves rx-moves">
+              <li class="f"><span><b>Make it asynchronous:</b> the click creates a job and returns at once: "Your report is being prepared"</span></li>
+              <li class="f"><span><b>A background worker</b> picks the job from a queue and builds the report</span></li>
+              <li class="f"><span><b>Store the file</b> and email or show a download link when it is ready</span></li>
+              <li class="f"><span><b>Make it faster too:</b> pre-aggregate totals overnight, add the right indexes, read from a replica so the main database stays fast</span></li>
+              </ol>
+            </div>
           </div>
-          <aside class="notes"><p>Vocabulary to introduce lightly: load balancer, cache, index, queue, SQL vs NoSQL. The point is not the boxes, it is saying why each box is there and what it costs.</p></aside>
+          <p class="rx-trade f"><b>Trade-off to say out loud:</b> the user waits for the result, but the app stays responsive; pre-computed totals are fast but a few hours old.</p>
+          <aside class="notes"><p>The common weak answer is "add more servers". The strong answer separates the request from the heavy work, then asks whether the data really needs to be live.</p></aside>
+        </section>
+
+        <section class="slide" data-part="System design" data-title="Real example: a migration that crashes">
+          <div class="kicker"><b>06</b>System design · real example 2</div>
+          <h2 class="head" style="font-size:33px;margin-bottom:14px">Migrating millions of users: plan for the <em>crash halfway</em></h2>
+          <p class="problem"><b>Asked in interviews:</b> "You must move 5 million users to a new database. The script crashes at user 2.3 million. What now?"</p>
+          <div class="rx-cols">
+            <div class="box rx-ask f">
+              <h3>Ask first</h3>
+              <ul class="ticks tight small">
+                <li>Can the old system keep running during the move?</li>
+                <li>Are users allowed to change data meanwhile?</li>
+                <li>How do we prove nothing was lost?</li>
+              </ul>
+            </div>
+            <div class="rx-main">
+              <div class="rx-flow f"><span>Read batch</span> <i>→</i> <span>Write (upsert)</span> <i>→</i> <span>Save checkpoint</span> <i>→</i> <span>Next batch</span></div>
+              <ol class="moves rx-moves">
+              <li class="f"><span><b>Work in batches</b> of, say, 1,000 users, and save a <b>checkpoint</b> (the last ID done) after each batch</span></li>
+              <li class="f"><span><b>Make each batch idempotent:</b> use upsert, so running a batch twice does no harm</span></li>
+              <li class="f"><span><b>After a crash, resume</b> from the checkpoint instead of starting again</span></li>
+              <li class="f"><span><b>Verify:</b> compare counts and checksums, test on a copy first, and keep a rollback plan</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="rx-trade f"><b>Trade-off to say out loud:</b> small batches are slower but lose little on a crash; big batches are faster but redo more work.</p>
+          <aside class="notes"><p>Key words to listen for in a good answer: batches, checkpoint, idempotent, resume, verify, rollback. A candidate who only says "run it again" has not thought about duplicates.</p></aside>
+        </section>
+
+        <section class="slide" data-part="System design" data-title="Real example: double payment">
+          <div class="kicker"><b>06</b>System design · real example 3</div>
+          <h2 class="head" style="font-size:33px;margin-bottom:14px">The user clicks "Pay" twice: <em>charge only once</em></h2>
+          <p class="problem"><b>Asked in interviews:</b> "Users sometimes get charged twice when the network is slow and they click Pay again. How do you prevent it?"</p>
+          <div class="rx-cols">
+            <div class="box rx-ask f">
+              <h3>Ask first</h3>
+              <ul class="ticks tight small">
+                <li>Is the second click from the same browser, or a retry by the app?</li>
+                <li>Who talks to the bank: us or a payment provider?</li>
+                <li>What should the user see on the second click?</li>
+              </ul>
+            </div>
+            <div class="rx-main">
+              <div class="rx-flow f"><span>Pay (key 7f3a)</span> <i>→</i> <span>Server checks key</span> <i>→</i> <span>New: charge</span> <i>→</i> <span>Seen: return first result</span></div>
+              <ol class="moves rx-moves">
+              <li class="f"><span><b>Disable the button</b> after the first click: helps, but is not enough on its own</span></li>
+              <li class="f"><span><b>Send an idempotency key</b>, a unique ID per checkout, with every payment request</span></li>
+              <li class="f"><span><b>The server remembers keys:</b> a repeated key returns the first result instead of charging again</span></li>
+              <li class="f"><span><b>Let the database enforce it:</b> a unique constraint on the key, so two requests at once cannot both succeed</span></li>
+              </ol>
+            </div>
+          </div>
+          <p class="rx-trade f"><b>Trade-off to say out loud:</b> storing keys costs a little space and one extra lookup, in exchange for never charging twice.</p>
+          <aside class="notes"><p>Front-end fixes alone fail because retries also come from the network and the app. The real fix lives on the server: idempotency keys plus a unique constraint.</p></aside>
         </section>
 
         <!-- 25 · Practise articulation -->

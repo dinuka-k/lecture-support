@@ -987,6 +987,36 @@
           <aside class="notes"><p>Say the stuck checklist out loud in the interview: "Let me try a smaller example" is thinking aloud and often unlocks the pattern.</p></aside>
         </section>
 
+        <section class="slide" data-part="DSA patterns" data-title="Example: getting unstuck">
+          <div class="kicker"><b>05</b>DSA patterns · stuck, in action</div>
+          <h2 class="head" style="font-size:33px;margin-bottom:16px">Stuck? The checklist <em>in action</em></h2>
+          <p class="problem">Unsorted numbers: find the length of the longest run of consecutive values. <code>[100, 4, 200, 1, 3, 2] → 4</code></p>
+          <div class="cols wide-left">
+            <div class="script">
+              <div class="step f"><span class="tag bad">Stuck</span><q>I can't see the trick yet. Let me try a small example by hand.</q></div>
+              <div class="step f"><span class="tag accent">Small example</span><q>1, 2, 3, 4 are all there; 100 and 200 stand alone. So the answer is 4.</q></div>
+              <div class="step f"><span class="tag ">Sort it</span><q>If I sort: 1 2 3 4 100 200, one pass counts the runs. O(n log n). That already works.</q></div>
+              <div class="step f"><span class="tag violet">Seen before?</span><q>To skip sorting, I only need "is x + 1 in the list?". That is a "seen before" question: a hash set.</q></div>
+              <div class="step f"><span class="tag violet">Repeated work</span><q>Counting from every number repeats work. Start only where x - 1 is missing: each number is counted once, O(n).</q></div>
+              <div class="step f"><span class="tag good">Test</span><q>Empty list gives 0. Duplicates are fine: the set removes them.</q></div>
+            </div>
+            <pre class="code java f"><span class="k">int</span> longestRun(<span class="k">int</span>[] a) {
+    Set&lt;Integer&gt; set = <span class="k">new</span> HashSet&lt;&gt;();
+    <span class="k">for</span> (<span class="k">int</span> x : a) set.add(x);
+    <span class="k">int</span> best = 0;
+    <span class="k">for</span> (<span class="k">int</span> x : set) {
+        <span class="c">// only start counting at a run start</span>
+        <span class="k">if</span> (set.contains(x - 1)) <span class="k">continue</span>;
+        <span class="k">int</span> len = 1;
+        <span class="k">while</span> (set.contains(x + len)) len++;
+        best = Math.max(best, len);
+    }
+    <span class="k">return</span> best;
+}</pre>
+          </div>
+          <aside class="notes"><p>Each move comes from the stuck checklist on the previous page: a small example, sorting, "seen before" with a hash set, then removing repeated work. Saying these out loud is thinking aloud, and the sorting answer alone already earns credit.</p></aside>
+        </section>
+
         <section class="slide" data-part="DSA patterns" data-title="Online tests and how to practise DSA">
           <div class="kicker"><b>05</b>DSA patterns</div>
           <h2 class="head">Online tests, and how to <em>practise</em> DSA</h2>

@@ -1145,19 +1145,30 @@
         <section class="slide" data-part="System design" data-title="System design is about trade-offs">
           <div class="kicker"><b>06</b>System design</div>
           <h2 class="head">System design has no right answer, only <em style="white-space:nowrap">trade-offs</em></h2>
-          <p class="lead f">The key habit: <b>"It depends, and here is on what."</b> You cannot have everything, something has to be sacrificed.</p>
-          <div class="trades">
-            <div class="trade f"><span>Low latency</span><i>⇄</i><span>Fresh data</span></div>
-            <div class="trade f"><span>Consistency</span><i>⇄</i><span>Availability</span></div>
-            <div class="trade f"><span>Performance</span><i>⇄</i><span>Cost</span></div>
-            <div class="trade f"><span>Simplicity</span><i>⇄</i><span>Scalability</span></div>
+          <p class="lead f" style="text-wrap:wrap;margin-bottom:16px">Every choice gives you something and costs you something. Example: <b>show the number of likes on a post.</b></p>
+          <div class="cols to-cols">
+            <div class="box f">
+              <span class="tag accent">Option A</span>
+              <h3 style="margin-top:10px">Count from the database every time</h3>
+              <p class="to-pro">✓ Always exact</p>
+              <p class="to-con">✗ Slow when millions of people open the post</p>
+            </div>
+            <div class="box f">
+              <span class="tag violet">Option B</span>
+              <h3 style="margin-top:10px">Keep the count in a cache, refresh it every few seconds</h3>
+              <p class="to-pro">✓ Very fast for everyone</p>
+              <p class="to-con">✗ The number can be a few seconds old</p>
+            </div>
           </div>
-          <div class="box violet f" style="margin-top:20px">
-            <h3>Example: when latency is critical, accept some staleness</h3>
-            <p class="small">Serve from a cache and update it with events in the background (an event-driven approach). Users get fast answers, but may see data that is a few seconds old. Say that cost out loud.</p>
+          <div class="box good f to-verdict">
+            <h3>So which one? "It depends, and here is on what."</h3>
+            <p class="small">Likes can be a few seconds old, so <b>B</b>. A bank balance must always be exact, so for that, <b>A</b>. Say what you gain, and what you give up.</p>
           </div>
-          <p class="small mt-auto f">Entry level: expect light, open-ended design questions. We do not expect a complete design. We want to see you <b>reason about the trade-offs</b>.</p>
-          <aside class="notes"><p>Ask the room for an everyday example: a "like" count can be a few seconds stale; a bank balance cannot.</p></aside>
+          <p class="small mt-auto f">Entry level: we do not expect a complete design. We want to see you <b>compare options and explain the cost</b>.</p>
+          <aside class="notes">
+            <p>Teach the pattern, not the technology: two options, what each gives, what each costs, and a choice that depends on the situation.</p>
+            <p>Other common trade-offs in the same shape: speed vs fresh data, cost vs performance, simple vs scalable.</p>
+          </aside>
         </section>
 
         <!-- 23 · Ask, don't assume -->

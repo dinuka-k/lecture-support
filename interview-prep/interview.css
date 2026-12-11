@@ -1114,3 +1114,11 @@ body { height: 100%; overflow: hidden; }
 .cx-rules { display: grid; gap: 7px; }
 .cx-rule { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 17px; color: var(--ink-2); }
 .cx-rule b { font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+
+/* ---------- Trade-off page ---------- */
+.to-cols { gap: 22px; align-items: stretch; }
+.to-cols h3 { font-size: 21px; }
+.to-pro, .to-con { font-size: 18px; margin-top: 6px !important; }
+.to-pro { color: var(--good); font-weight: 650; }
+.to-con { color: var(--bad); font-weight: 650; }
+.to-verdict { margin-top: 16px; }

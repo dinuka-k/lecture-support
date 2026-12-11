@@ -1088,3 +1088,18 @@ body { height: 100%; overflow: hidden; }
 .ex2 .room { width: 78%; align-self: center; }
 .slide.ex2 .scenes.tight .room { width: 64%; }
 .slide.ex2 .bub { font-size: 15.5px; padding: 8px 13px; }
+/* "Say / Not" points on the thinking-out-loud page */
+.say-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.say-row.not { margin-bottom: 24px; }
+.say-lbl { width: 52px; font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--good); }
+.say-row.not .say-lbl { color: var(--bad); }
+.say-item { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); font-size: 18px; font-weight: 650; color: var(--ink); }
+.say-item b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--b-blue); color: #fff; font-size: 12px; }
+.say-row.not .say-item { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 35%, transparent); font-weight: 500; text-decoration: none; }
+.say-row { display: grid; grid-template-columns: 52px repeat(4, 1fr); gap: 10px; }
+.say-row.not { grid-template-columns: 52px 1fr; }
+.say-row.not .say-item { justify-self: start; }
+.say-item { font-size: 16.5px; padding: 9px 12px; border-radius: 12px; }
+.say-row { align-items: stretch; }
+.say-row .say-lbl { align-self: center; }
+.say-row.not { margin: 4px 0 30px; }

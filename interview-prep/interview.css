@@ -1146,3 +1146,10 @@ body { height: 100%; overflow: hidden; }
 .bq-cap b { color: var(--ink); }
 .bq-code .code.java { font-size: 13.5px; padding: 10px 14px; }
 .slide .bq-note { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+
+/* ---------- Minimum to master ---------- */
+.mn-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.mn { position: relative; padding: 14px 16px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); display: flex; flex-direction: column; gap: 6px; }
+.mn-n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--b-green); color: #fff; font: 800 14px var(--mono); }
+.mn h3 { margin: 2px 0 0; font-size: 19px; }
+.mn p { font-size: 15px; line-height: 1.4; color: var(--ink-2); }

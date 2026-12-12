@@ -49,6 +49,11 @@
     .art-text { fill: var(--ink); font: 700 11px var(--font); text-anchor: middle; dominant-baseline: central; }
     .art-text.on { fill: var(--on-strong); }
     header p b { color: var(--ink); font-weight: 650; }
+    .promo { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin: -8px 0 36px; padding: 18px 22px; border-radius: 14px; border: 1px solid var(--line-strong); border-left: 5px solid var(--accent); background: var(--accent-soft); }
+    .promo h2 { margin: 0; font-size: 19px; letter-spacing: -0.01em; }
+    .promo p { margin: 4px 0 0; color: var(--ink-2); font-size: 14.5px; }
+    .promo-cta { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--on-strong); font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; }
+    .promo-cta:hover { filter: brightness(1.08); }
     .credit { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
   </style>
 </head>
@@ -66,6 +71,14 @@
       </div>
       <button id="btnTheme" class="btn btn-icon btn-ghost theme-btn" title="Light / dark" aria-label="Toggle theme"><svg class="icon i-moon"><use href="#i-moon"/></svg><svg class="icon i-sun"><use href="#i-sun"/></svg></button>
     </header>
+
+    <aside class="promo" aria-label="Lectures and courses">
+      <div>
+        <h2>Stuck on Advanced DBMS or DSA?</h2>
+        <p>Short courses and one-to-one lectures on Advanced DBMS and Data Structures &amp; Algorithms, taught with demos like these.</p>
+      </div>
+      <a class="promo-cta" href="tel:0710312437">Contact me: 071 031 2437</a>
+    </aside>
 
     <main>
       <section class="cat" aria-labelledby="cat-dbms">

@@ -845,6 +845,65 @@
           <aside class="notes"><p>That is why they are always taught and asked together: you cannot pick a good algorithm without the right structure, and a structure is only useful for the algorithms it makes fast. Every pattern on the next pages is a structure and an algorithm working as a pair: hash map plus lookup, sorted array plus two pointers, queue plus BFS.</p></aside>
         </section>
 
+        <section class="slide" data-part="DSA patterns" data-title="Basic questions still asked">
+          <div class="kicker"><b>05</b>DSA patterns · the basics</div>
+          <h2 class="head">The basics are still asked: be ready to code them in <em>five minutes</em></h2>
+          <div class="bq-grid">
+            <div class="bq f"><h3>Bubble sort</h3><p>Swap neighbours that are out of order; repeat until no swaps.</p><span>O(n²)</span></div>
+            <div class="bq f"><h3>Insertion sort</h3><p>Take each item and slide it into place in the sorted left part.</p><span>O(n²), fast if nearly sorted</span></div>
+            <div class="bq f"><h3>Swap without a temp</h3><p>a = a + b; b = a − b; a = a − b (or use XOR).</p><span>O(1)</span></div>
+            <div class="bq f"><h3>Reverse a string or array</h3><p>Two pointers at both ends, swap and move inward.</p><span>O(n)</span></div>
+            <div class="bq f"><h3>Palindrome check</h3><p>Two pointers: compare the ends, move inward.</p><span>O(n)</span></div>
+            <div class="bq f"><h3>Largest and second largest</h3><p>One pass, keep the top two so far.</p><span>O(n)</span></div>
+            <div class="bq f"><h3>Is it prime?</h3><p>Try dividing only up to √n.</p><span>O(√n)</span></div>
+            <div class="bq f"><h3>Fibonacci</h3><p>A loop, or recursion with memo. Plain recursion is O(2ⁿ).</p><span>O(n)</span></div>
+            <div class="bq f"><h3>Count each character</h3><p>A HashMap from character to count.</p><span>O(n)</span></div>
+          </div>
+          <p class="small mt-auto f">Know each one well enough to write it, trace it on a small example, and say its complexity. The <b>Sorting</b> demo on the demos page animates bubble and insertion sort step by step.</p>
+          <aside class="notes"><p>These warm-up questions often open a technical round. They are easy marks if practised, and an early stumble on them costs confidence for the rest of the interview.</p></aside>
+        </section>
+
+        <section class="slide" data-part="DSA patterns" data-title="Basics in Java: swap, bubble and insertion sort">
+          <div class="kicker"><b>05</b>DSA patterns · the basics</div>
+          <h2 class="head">Three favourites, <em>in Java</em></h2>
+          <div class="cols bq-code">
+            <div class="stack">
+              <div class="f"><p class="bq-cap"><b>Swap without a third variable</b></p><pre class="code java"><span class="c">// a = 7, b = 3</span>
+a = a + b;   <span class="c">// a = 10</span>
+b = a - b;   <span class="c">// b = 7</span>
+a = a - b;   <span class="c">// a = 3</span>
+<span class="c">// or with XOR: a ^= b; b ^= a; a ^= b;</span></pre>
+                <p class="bq-note">Follow-up: "Would you use it in real code?" No, a temp variable is clearer. Gotcha: swapping a slot with itself, <code>a[i]</code> and <code>a[i]</code>, turns it into 0.</p></div>
+              <div class="f"><p class="bq-cap"><b>Insertion sort</b> · O(n²), O(n) if already sorted, stable</p><pre class="code java"><span class="k">void</span> insertionSort(<span class="k">int</span>[] a) {
+  <span class="k">for</span> (<span class="k">int</span> i = 1; i &lt; a.length; i++) {
+    <span class="k">int</span> key = a[i], j = i - 1;
+    <span class="k">while</span> (j &gt;= 0 &amp;&amp; a[j] &gt; key) {
+      a[j + 1] = a[j];   <span class="c">// shift right</span>
+      j--;
+    }
+    a[j + 1] = key;
+  }
+}</pre></div>
+            </div>
+            <div class="f"><p class="bq-cap"><b>Bubble sort</b> · O(n²), stable</p><pre class="code java"><span class="k">void</span> bubbleSort(<span class="k">int</span>[] a) {
+  <span class="k">for</span> (<span class="k">int</span> i = 0; i &lt; a.length - 1; i++) {
+    <span class="k">boolean</span> swapped = <span class="k">false</span>;
+    <span class="k">for</span> (<span class="k">int</span> j = 0; j &lt; a.length - 1 - i; j++) {
+      <span class="k">if</span> (a[j] &gt; a[j + 1]) {
+        <span class="k">int</span> t = a[j];
+        a[j] = a[j + 1];
+        a[j + 1] = t;
+        swapped = <span class="k">true</span>;
+      }
+    }
+    <span class="k">if</span> (!swapped) <span class="k">break</span>;  <span class="c">// already sorted</span>
+  }
+}</pre>
+              <p class="bq-note">Follow-up: "Can you stop early?" Yes: if a full pass makes no swap, the array is already sorted. That <code>swapped</code> flag is the answer.</p></div>
+          </div>
+          <aside class="notes"><p>Common follow-ups: which is better for nearly sorted data (insertion), what "stable" means (equal values keep their order), and why we normally call Arrays.sort instead (O(n log n)).</p></aside>
+        </section>
+
         <section class="slide" data-part="DSA patterns" data-title="Learn patterns, not problems">
           <div class="kicker"><b>05</b>DSA patterns</div>
           <h2 class="head"><em>Recognise patterns</em>, do not memorise solutions</h2>

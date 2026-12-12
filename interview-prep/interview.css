@@ -1133,3 +1133,16 @@ body { height: 100%; overflow: hidden; }
 .ds-table td:nth-child(2) { color: var(--ink); font-weight: 700; }
 .ds-table td:last-child b { font-family: var(--mono); color: var(--accent); }
 .ds-table tr:last-child td { border-bottom: 0; }
+
+/* ---------- Basic questions ---------- */
+.bq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.bq { padding: 12px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 4px; }
+.bq h3 { margin: 0; font-size: 19px; }
+.bq p { font-size: 15.5px; color: var(--ink-2); line-height: 1.35; }
+.bq span { margin-top: auto; font: 700 14px var(--mono); color: var(--accent); }
+.bq-code { gap: 22px; align-items: start; }
+.bq-code .stack { gap: 10px; }
+.slide .bq-cap { font-size: 16px; color: var(--ink-2); margin-bottom: 5px; }
+.bq-cap b { color: var(--ink); }
+.bq-code .code.java { font-size: 13.5px; padding: 10px 14px; }
+.slide .bq-note { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
